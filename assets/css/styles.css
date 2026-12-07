@@ -40,7 +40,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+/* black page base + no scroll bounce: nothing white shows past the footer when you over-scroll */
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: var(--black); overscroll-behavior-y: none; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 body {
   margin: 0; font-family: var(--font-body); font-size: var(--fs-base); line-height: 1.6;
