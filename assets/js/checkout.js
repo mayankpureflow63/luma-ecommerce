@@ -102,13 +102,16 @@
   /* ---------- summary ---------- */
   const method = () => $('input[name="ship"]:checked').value;
   const payMethod = () => $('input[name="pay"]:checked').value;
+  let itemsOpen = false; // phones: items collapsed under the total
   const renderSummary = () => {
     const t = Store.totals(method());
+    const n = t.lines.reduce((s, l) => s + l.qty, 0);
     const stdT = Store.totals('standard');
     $('#std-price').textContent = stdT.shipping === 0 ? 'Free' : money(SHIPPING.standard);
     $('#co-summary').innerHTML = `
-      <h2 id="sum-title">Order summary</h2>
-      <ul class="sum-items">
+      <div class="sum-head"><h2 id="sum-title">Order summary</h2>
+        <button type="button" class="sum-toggle" aria-expanded="${itemsOpen}" aria-controls="sum-items">${itemsOpen ? 'Hide' : 'Show'} ${n} item${n === 1 ? '' : 's'} ${I.chevron}</button></div>
+      <ul class="sum-items" id="sum-items">
         ${t.lines.map((l) => `<li class="sum-item">
           <span class="thumb"><img ${D.imgAttrs(l.p.images[0], 60, 75, '60px')} alt=""><b aria-label="Quantity ${l.qty}">${l.qty}</b></span>
           <span><span class="nm">${esc(l.p.name)}</span><span class="meta" style="display:block">Size ${esc(l.size)} · ${esc(l.color)}</span></span>
@@ -119,6 +122,8 @@
       <div class="sum-row"><span>Shipping (${method() === 'express' ? 'Express' : 'Standard'})</span><span>${t.shipping === 0 ? 'Free' : money(t.shipping)}</span></div>
       <div class="sum-total"><span>Total<small>Inclusive of all taxes</small></span><span>${money(t.total)}</span></div>
       <a class="link-btn" href="cart.html" style="justify-self:start">Edit cart</a>`;
+    $('#co-summary').classList.toggle('items-open', itemsOpen);
+    $('.sum-toggle').addEventListener('click', () => { itemsOpen = !itemsOpen; renderSummary(); });
     $('#place-btn span').textContent = `Place order · ${money(t.total)}`;
   };
   renderSummary();

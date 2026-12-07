@@ -750,3 +750,27 @@ fieldset.co-step { margin: 0; min-width: 0; }
 .mt-0 { margin-top: 0 !important; }
 .hide { display: none !important; }
 @media (min-width: 1920px) { :root { --maxw: 1600px; } body { font-size: 1.05rem; } }
+
+/* ---------- polish ---------- */
+/* phones: one tag per product card keeps cards clean */
+@media (max-width: 599px) { .card .card-tags .tag + .tag { display: none; } }
+/* phones: value boxes as a compact 2x2 grid */
+@media (max-width: 599px) {
+  .values { grid-template-columns: 1fr 1fr; }
+  .value { padding: 18px 16px; }
+  .value svg { width: 24px; height: 24px; margin-bottom: 12px; }
+  .value h3 { font-size: .98rem; }
+  .value p { font-size: .84rem; }
+}
+/* checkout: summary header + collapsible items on smaller screens */
+.sum-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sum-toggle { display: none; align-items: center; gap: 4px; font-size: var(--fs-sm); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; min-height: 40px; }
+.sum-toggle svg { width: 16px; height: 16px; transition: transform .2s; }
+.items-open .sum-toggle svg { transform: rotate(180deg); }
+@media (max-width: 1023px) {
+  #co-summary { order: -1; }
+  .sum-toggle { display: inline-flex; }
+  #co-summary:not(.items-open) .sum-items { display: none; }
+}
+/* home story: new editorial photos */
+.split-media img { box-shadow: 0 30px 60px -40px rgba(10,10,10,.35); }

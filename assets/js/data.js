@@ -341,7 +341,8 @@
       el.sizes = i.sizes; el.srcset = i.srcset; el.src = i.src;
     },
     hero: img('1758922769578-68c5ba000d87'),
-    story: [img('1793194133695-9dfefbc64201'), img('1790725567955-f8bd9db27bad')],
-    about: [img('1637666639858-e914177a9146'), img('1760736699270-d1bc09a6509f'), img('1758506971986-b0d0edebd8d5')],
+    // editorial images generated in ChatGPT (on-brand, no third-party logos)
+    story: ['assets/img/story-atelier.webp', 'assets/img/story-detail.webp'],
+    about: ['assets/img/about-store.webp', 'assets/img/about-team.webp'],
   };
 })();

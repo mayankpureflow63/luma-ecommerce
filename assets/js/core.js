@@ -351,7 +351,7 @@
         </div>`;
   }
 
-  function cardHTML(p) {
+  function cardHTML(p, opts = {}) {
     const cat = catBySlug(p.cat);
     const wished = Store.inWishlist(p.id);
     return `
@@ -363,7 +363,7 @@
         </a>
         ${badgesHTML(p)}
         <button class="wish-btn" type="button" data-wish="${p.id}" aria-pressed="${wished}" aria-label="${wished ? 'Remove from' : 'Add to'} wishlist: ${esc(p.name)}">${I.heart}</button>
-        ${quickAddHTML(p)}
+        ${opts.quickAdd === false ? '' : quickAddHTML(p)}
       </div>
       <div class="card-body">
         <p class="card-cat">${esc(cat.name)}</p>

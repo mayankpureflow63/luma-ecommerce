@@ -21,7 +21,7 @@
 
     root.innerHTML = `<div class="grid-products wish-grid">${ids.map((id) => {
       const p = byId(id);
-      const card = cardHTML(p).replace(/<\/article>\s*$/, '');
+      const card = cardHTML(p, { quickAdd: false }).replace(/<\/article>\s*$/, '');
       return `${card}
         <div class="card-actions" data-id="${p.id}">
           <div class="row">
