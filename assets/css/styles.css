@@ -808,3 +808,14 @@ fieldset.co-step { margin: 0; min-width: 0; }
   .cta-copy { max-width: none; padding: 0 var(--gutter) clamp(48px, 10vw, 72px); }
   .cta-copy h2 { max-width: 14ch; }
 }
+
+/* ---------- home hero v2 ---------- */
+/* phones & tablets use the tall photo: centre it so both runners are in view */
+@media (max-width: 899px), (max-aspect-ratio: 5/4) {
+  .hero-media--home img { object-position: 50% 10%; }
+  .hero-media--home ~ .hero-inner { justify-content: flex-end; }
+  .hero .hero-media--home::after { background: linear-gradient(0deg, rgba(10,10,10,.9) 0%, rgba(10,10,10,.55) 30%, rgba(10,10,10,0) 55%); }
+}
+/* small laptops / landscape tablets: slide the photo right (only sky & skyline are trimmed) so runners clear the headline */
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) and (max-width: 1199px) { .hero-media--home img { right: -20%; } }
+@media (min-width: 1200px) and (min-aspect-ratio: 5/4) and (max-width: 1439px) { .hero-media--home img { right: -12%; } }
