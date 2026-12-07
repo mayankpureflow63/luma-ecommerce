@@ -1,7 +1,6 @@
 (function () {
   const { D, $, $$, cardHTML, esc } = window.Luma;
 
-  $('#hero-img').src = D.imageUrl(D.hero, 2000);
   $('#story-a').src = D.imageUrl(D.story[0], 900, 1125);
   $('#story-b').src = D.imageUrl(D.story[1], 700, 933);
 
