@@ -832,3 +832,7 @@ fieldset.co-step { margin: 0; min-width: 0; }
 @media (min-width: 900px) { .newsletter-band .newsletter { grid-template-columns: minmax(0, 1fr) minmax(360px, 520px); } }
 
 @media (max-width: 599px) { .newsletter-band .newsletter-row .btn { flex: 1 1 100%; } }
+
+/* breathing room: black bands never touch the black footer */
+.newsletter-band, .cta-section { border-bottom: 0; margin-bottom: clamp(40px, 5vw, 80px); }
+
