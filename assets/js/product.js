@@ -17,6 +17,7 @@
   }
 
   const cat = catBySlug(p.cat);
+  const MAIN_SIZES = '(min-width: 900px) 52vw, 100vw';
   document.title = `${p.name} — Luma`;
   const meta = document.querySelector('meta[name="description"]');
   if (meta) meta.content = p.desc;
@@ -39,7 +40,7 @@
     <div class="pdp">
       <div class="gallery" aria-label="Product images">
         <div class="gallery-main">
-          <img id="main-img" src="${D.imageUrl(p.images[0], 1100, 1375)}" alt="${esc(p.name)}, image 1 of ${p.images.length}" width="1100" height="1375">
+          <img id="main-img" ${D.imgAttrs(p.images[0], 800, 1000, MAIN_SIZES)} alt="${esc(p.name)}, image 1 of ${p.images.length}" width="1100" height="1375">
           ${tags.length ? `<div class="card-tags">${tags.join('')}</div>` : ''}
           <div class="gallery-nav">
             <button type="button" class="prev" aria-label="Previous image">${I.arrow}</button>
@@ -47,7 +48,7 @@
           </div>
         </div>
         <div class="thumbs" role="group" aria-label="Choose image">
-          ${p.images.map((src, i) => `<button type="button" data-img="${i}" aria-label="Show image ${i + 1}" aria-current="${i === 0}"><img src="${D.imageUrl(src, 200, 250)}" alt=""></button>`).join('')}
+          ${p.images.map((src, i) => `<button type="button" data-img="${i}" aria-label="Show image ${i + 1}" aria-current="${i === 0}"><img ${D.imgAttrs(src, 100, 125, '84px')} alt=""></button>`).join('')}
         </div>
       </div>
 
@@ -125,10 +126,9 @@
   const showImg = (i) => {
     sel.img = (i + p.images.length) % p.images.length;
     mainImg.style.opacity = '.4';
-    const nextSrc = D.imageUrl(p.images[sel.img], 1100, 1375);
     const pre = new Image();
-    pre.onload = pre.onerror = () => { mainImg.src = nextSrc; mainImg.style.opacity = '1'; };
-    pre.src = nextSrc;
+    pre.onload = pre.onerror = () => { D.setImg(mainImg, p.images[sel.img], 800, 1000, MAIN_SIZES); mainImg.style.opacity = '1'; };
+    D.setImg(pre, p.images[sel.img], 800, 1000, MAIN_SIZES);
     mainImg.alt = `${p.name}, image ${sel.img + 1} of ${p.images.length}`;
     $$('.thumbs button').forEach((b) => b.setAttribute('aria-current', String(+b.dataset.img === sel.img)));
   };

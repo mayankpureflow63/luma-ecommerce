@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=3">
+  <link rel="stylesheet" href="assets/css/styles.css?v=4">
 </head>
 <body data-page="about">
   <div id="site-header-slot"></div>
@@ -116,13 +116,13 @@
 
   <div id="site-footer-slot"></div>
 
-  <script src="assets/js/data.js?v=3"></script>
-  <script src="assets/js/core.js?v=3"></script>
+  <script src="assets/js/data.js?v=4"></script>
+  <script src="assets/js/core.js?v=4"></script>
   <script>
     (function () {
       var D = window.LUMA_DATA;
-      document.getElementById('about-story-img').src = D.imageUrl(D.about[0], 800, 1000);
-      document.getElementById('about-cta-img').src = D.imageUrl(D.about[1], 1200, 825);
+      D.setImg(document.getElementById('about-story-img'), D.about[0], 600, 750, '(min-width: 900px) 38vw, 100vw');
+      D.setImg(document.getElementById('about-cta-img'), D.about[1], 800, 550, '(min-width: 900px) 48vw, 100vw');
     })();
   </script>
 </body>

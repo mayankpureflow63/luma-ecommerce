@@ -55,7 +55,7 @@
         <h2 id="sum-title">Order summary · ${count} item${count === 1 ? '' : 's'}</h2>
         <ul class="sum-items" style="max-height:none">
           ${o.items.map((i) => `<li class="sum-item">
-            <span class="thumb"><img src="${D.imageUrl(i.image, 120, 150)}" alt=""><b aria-label="Quantity ${i.qty}">${i.qty}</b></span>
+            <span class="thumb"><img ${D.imgAttrs(i.image, 60, 75, '60px')} alt=""><b aria-label="Quantity ${i.qty}">${i.qty}</b></span>
             <span><a class="nm" href="product.html?id=${i.id}">${esc(i.name)}</a><span class="meta" style="display:block">Size ${esc(i.size)} · ${esc(i.color)} · ${money(i.unit)} each</span></span>
             <span>${money(i.total)}</span></li>`).join('')}
         </ul>

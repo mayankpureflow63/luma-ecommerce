@@ -314,7 +314,19 @@
   window.LUMA_DATA = {
     categories: CATEGORIES,
     products: P,
-    imageUrl: (src, w = 800, h) => src + '?auto=format&fit=crop&q=80&w=' + w + (h ? '&h=' + h : ''),
+    imageUrl: (src, w = 800, h) => src + '?auto=format&fit=crop&q=85&w=' + w + (h ? '&h=' + h : ''),
+    // src + srcset + sizes so every screen (incl. retina / 4K) gets a crisp image of the right size
+    imgAttrs(src, w, h, sizes) {
+      const steps = [1, 1.5, 2, 2.5];
+      const set = steps.map((m) => { const W = Math.round(w * m); const H = h ? Math.round(h * m) : 0; return this.imageUrl(src, W, H || undefined) + ' ' + W + 'w'; }).join(', ');
+      return 'src="' + this.imageUrl(src, w, h) + '" srcset="' + set + '" sizes="' + sizes + '"';
+    },
+    setImg(el, src, w, h, sizes) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = '<img ' + this.imgAttrs(src, w, h, sizes) + '>';
+      const i = tmp.firstChild;
+      el.sizes = i.sizes; el.srcset = i.srcset; el.src = i.src;
+    },
     hero: img('1758922769578-68c5ba000d87'),
     story: [img('1793194133695-9dfefbc64201'), img('1790725567955-f8bd9db27bad')],
     about: [img('1637666639858-e914177a9146'), img('1760736699270-d1bc09a6509f'), img('1758506971986-b0d0edebd8d5')],

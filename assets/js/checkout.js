@@ -110,7 +110,7 @@
       <h2 id="sum-title">Order summary</h2>
       <ul class="sum-items">
         ${t.lines.map((l) => `<li class="sum-item">
-          <span class="thumb"><img src="${D.imageUrl(l.p.images[0], 120, 150)}" alt=""><b aria-label="Quantity ${l.qty}">${l.qty}</b></span>
+          <span class="thumb"><img ${D.imgAttrs(l.p.images[0], 60, 75, '60px')} alt=""><b aria-label="Quantity ${l.qty}">${l.qty}</b></span>
           <span><span class="nm">${esc(l.p.name)}</span><span class="meta" style="display:block">Size ${esc(l.size)} · ${esc(l.color)}</span></span>
           <span>${money(l.total)}</span></li>`).join('')}
       </ul>

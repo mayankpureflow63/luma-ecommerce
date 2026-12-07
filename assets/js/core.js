@@ -3,6 +3,7 @@
   const D = window.LUMA_DATA;
   const KEYS = { cart: 'luma_cart_v1', wish: 'luma_wishlist_v1', order: 'luma_last_order_v1' };
   const SHIPPING = { freeOver: 2999, standard: 99, express: 249 };
+  const CARD_SIZES = '(min-width: 1800px) 18vw, (min-width: 1200px) 22vw, (min-width: 768px) 31vw, 48vw';
 
   /* ---------- helpers ---------- */
   const $ = (s, el = document) => el.querySelector(s);
@@ -130,7 +131,7 @@
                 <div class="container mega-inner">
                   <div><p class="eyebrow">Shop by category</p><ul class="mega-list">${cats}</ul></div>
                   <a class="mega-feature" href="shop.html?sort=newest">
-                    <img src="${D.imageUrl(D.story[0], 600, 420)}" alt="" loading="lazy">
+                    <img ${D.imgAttrs(D.story[0], 400, 280, '340px')} alt="" loading="lazy">
                     <span>New season arrivals ${I.arrow}</span>
                   </a>
                 </div>
@@ -326,8 +327,8 @@
     <article class="card${p.stock ? '' : ' is-oos'}">
       <div class="card-media">
         <a href="product.html?id=${p.id}" tabindex="-1" aria-hidden="true">
-          <img class="img-a" src="${D.imageUrl(p.images[0], 640, 800)}" alt="" loading="lazy" width="640" height="800">
-          <img class="img-b" src="${D.imageUrl(p.images[1], 640, 800)}" alt="" loading="lazy" width="640" height="800">
+          <img class="img-a" ${D.imgAttrs(p.images[0], 480, 600, CARD_SIZES)} alt="" loading="lazy" width="480" height="600">
+          <img class="img-b" ${D.imgAttrs(p.images[1], 480, 600, CARD_SIZES)} alt="" loading="lazy" width="480" height="600">
         </a>
         ${badgesHTML(p)}
         <button class="wish-btn" type="button" data-wish="${p.id}" aria-pressed="${wished}" aria-label="${wished ? 'Remove from' : 'Add to'} wishlist: ${esc(p.name)}">${I.heart}</button>
