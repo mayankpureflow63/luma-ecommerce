@@ -2,6 +2,10 @@
 
 A complete e-commerce website for **Luma**, a sportswear brand founded in 2002 that sits between luxury and affordable. The full journey works, from landing page to order confirmation.
 
+**Live preview:** https://mayankpureflow63.github.io/luma-ecommerce/
+
+**Source code:** https://github.com/mayankpureflow63/luma-ecommerce
+
 ## Run it locally
 
 No build step and no dependencies: it is plain HTML, CSS and JavaScript.
