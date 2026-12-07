@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=15">
+  <link rel="stylesheet" href="assets/css/styles.css?v=17">
 </head>
 <body data-page="about">
   <div id="site-header-slot"></div>
@@ -30,51 +30,57 @@
       </div>
     </section>
 
-    <!-- Positioning: "The space between" (layout direction from a ChatGPT design brief) -->
+    <!-- Positioning: where Luma sits between basics and luxury -->
     <section class="section where" aria-labelledby="pos-title">
-      <div class="container">
-        <div class="where-head">
-          <div>
-            <p class="eyebrow">Where we sit · Since 2002</p>
-            <h2 id="pos-title">Premium, without the premium tax.</h2>
-          </div>
-          <p class="where-lead">Great sportswear shouldn’t need a luxury budget. We keep everything luxury gets right, and leave out what it charges extra for.</p>
+      <div class="container where-grid">
+        <div class="where-intro">
+          <p class="eyebrow">Where we sit</p>
+          <h2 id="pos-title">Premium, without the premium tax.</h2>
+          <p class="where-lead">We keep everything luxury sportswear gets right, and leave out what it charges extra for.</p>
+
+          <figure class="compare" aria-labelledby="compare-cap">
+            <figcaption id="compare-cap" class="compare-cap">Premium crew-neck tee</figcaption>
+            <div class="compare-row">
+              <span class="compare-name">Luxury label</span>
+              <span class="compare-bar"><i style="width: 100%"></i></span>
+              <span class="compare-price">₹4,000+</span>
+            </div>
+            <div class="compare-row is-luma">
+              <span class="compare-name">Luma</span>
+              <span class="compare-bar"><i style="width: 37%"></i></span>
+              <span class="compare-price">₹1,499</span>
+            </div>
+            <p class="compare-foot"><span class="compare-pill">Same premium feel</span> You save ₹2,500 or more.</p>
+          </figure>
+          <p class="compare-note">Prices are illustrative.</p>
         </div>
 
-        <ol class="where-cols">
+        <ol class="where-list">
           <li>
-            <p class="where-num"><span>01</span> What we keep</p>
-            <h3>The craft.</h3>
-            <p>Better fabrics, considered fits and finishes that feel right. Bonded hems, flatlock seams and fabrics tested for 50+ washes.</p>
-          </li>
-          <li class="is-focus">
-            <p class="where-num"><span>02</span> What we remove</p>
-            <h3>The mark-up.</h3>
-            <p>No celebrity licensing. No layers of middlemen. We design in-house and sell direct, so the money goes into the product.</p>
+            <span class="where-n">01</span>
+            <div>
+              <p class="where-k">What we keep</p>
+              <h3>The craft</h3>
+              <p>Better fabrics, considered fits and clean finishes. Bonded hems, flatlock seams and fabrics tested for 50+ washes.</p>
+            </div>
           </li>
           <li>
-            <p class="where-num"><span>03</span> What you get</p>
-            <h3>The everyday.</h3>
-            <p>Premium pieces you’ll reach for again and again: on the track, in the gym and on the street.</p>
+            <span class="where-n">02</span>
+            <div>
+              <p class="where-k">What we remove</p>
+              <h3>The mark-up</h3>
+              <p>No celebrity licensing and no layers of middlemen. We design in-house and sell direct, so your money goes into the product.</p>
+            </div>
+          </li>
+          <li>
+            <span class="where-n">03</span>
+            <div>
+              <p class="where-k">What you get</p>
+              <h3>The everyday</h3>
+              <p>Premium pieces you’ll reach for again and again, on the track, in the gym and on the street.</p>
+            </div>
           </li>
         </ol>
-
-        <div class="where-scale">
-          <div class="where-scale-head">
-            <p class="eyebrow">The Luma position</p>
-            <p class="where-claim"><strong>₹1,499</strong><span>A tee that feels like ₹4,000.</span></p>
-          </div>
-          <div class="scale" role="img" aria-label="Price scale for a premium crew-neck tee: everyday basics around ₹499, Luma at ₹1,499, luxury labels from ₹4,000. Luma costs close to basics but feels close to luxury.">
-            <div class="scale-track">
-              <span class="scale-pay" style="--to: 33%"></span>
-              <span class="scale-feel" style="--from: 33%; --to: 89%"><em>The feel</em></span>
-            </div>
-            <span class="scale-tick is-first" style="--x: 11%"><i></i><b>₹499</b><span class="lbl-long">Everyday basics</span><span class="lbl-short">Basics</span></span>
-            <span class="scale-tick is-luma" style="--x: 33%"><i></i><b>Luma</b>₹1,499</span>
-            <span class="scale-tick is-last" style="--x: 89%"><i></i><b>₹4,000+</b>Luxury labels</span>
-          </div>
-          <p class="where-note">Illustrative prices for a premium crew-neck tee.</p>
-        </div>
       </div>
     </section>
 
@@ -141,8 +147,8 @@
 
   <div id="site-footer-slot"></div>
 
-  <script src="assets/js/data.js?v=15"></script>
-  <script src="assets/js/core.js?v=15"></script>
+  <script src="assets/js/data.js?v=17"></script>
+  <script src="assets/js/core.js?v=17"></script>
   <script>
     (function () {
       var D = window.LUMA_DATA;
