@@ -63,7 +63,7 @@ There are **53 products** (4–5 per category). Every product has a name, catego
 - **Colour:** white and black carry the design. Lilac `#B9A5F3` is used only as an accent: primary buttons, badges, highlights, hover states and focus details. Lilac text on white fails contrast, so lilac is used as a background (with black text) and never as a text colour on white. A deeper purple appears only on focus rings and small discount labels.
 - **Typography:** *Archivo* (expanded width, bold) for headings, to match the bold, wide logo wordmark. *Inter* for body text.
 - **Logo:** the supplied SVGs are used exactly as provided: the black version in the header and the white version in the footer. They are not stretched or recoloured.
-- **Imagery:** royalty-free photos from Unsplash (Unsplash Licence), loaded from Unsplash's image CDN. Photos showing other brands' logos were avoided.
+- **Imagery:** every product has two studio photos made in ChatGPT, front and back or side and detail. The backdrop in each one is corrected to exactly `#ECEBE8`, so all products sit on an identical background. They are served from `assets/img/products/` as 900×1125 and 450×563 WebP. The home and About hero images were also made in ChatGPT. The brand-story and About section photos are royalty-free Unsplash images.
 - **Shipping:** standard delivery costs ₹99 and is free over ₹2,999; express delivery costs ₹249. Prices include taxes.
 - **Stock:** stock is tracked per product, not per size. A few products are deliberately out of stock to show that state.
 - **No backend:** orders are stored only in the browser (`localStorage`). No data is sent anywhere.
