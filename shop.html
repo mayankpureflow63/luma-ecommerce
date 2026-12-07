@@ -11,21 +11,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=18">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20">
 </head>
 <body data-page="shop">
   <div id="site-header-slot"></div>
 
   <main id="main">
     <div class="container">
-      <header class="page-head">
-        <ol class="crumbs" aria-label="Breadcrumb">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="shop.html" id="crumb-shop">Shop</a></li>
-          <li id="crumb-cat" hidden><span aria-current="page"></span></li>
-        </ol>
-        <h1 id="shop-title">Shop all</h1>
-        <p id="shop-blurb">Every Luma piece, from first layer to final stride.</p>
+      <header class="page-head" id="page-head">
+        <div class="page-head-main">
+          <ol class="crumbs" aria-label="Breadcrumb">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html" id="crumb-shop">Shop</a></li>
+            <li id="crumb-cat" hidden><span aria-current="page"></span></li>
+          </ol>
+          <p class="eyebrow collection-eyebrow" id="collection-eyebrow" hidden></p>
+          <h1 id="shop-title">Shop all</h1>
+          <p id="shop-blurb">Every Luma piece, from first layer to final stride.</p>
+        </div>
+        <dl class="collection-stats" id="collection-stats" hidden></dl>
       </header>
 
       <nav class="cat-pills" id="cat-pills" aria-label="Categories"></nav>
@@ -101,8 +105,8 @@
 
   <div id="site-footer-slot"></div>
 
-  <script src="assets/js/data.js?v=18"></script>
-  <script src="assets/js/core.js?v=18"></script>
-  <script src="assets/js/shop.js?v=18"></script>
+  <script src="assets/js/data.js?v=20"></script>
+  <script src="assets/js/core.js?v=20"></script>
+  <script src="assets/js/shop.js?v=20"></script>
 </body>
 </html>

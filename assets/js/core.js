@@ -109,7 +109,7 @@
     { href: 'about.html', label: 'About', key: 'about' },
     { href: 'shop.html', label: 'Shop All', key: 'shop' },
     { href: 'shop.html?sale=1', label: 'Sale', key: 'sale' },
-    { href: 'shop.html?sort=newest', label: 'New In', key: 'new' },
+    { href: 'shop.html?new=1', label: 'New In', key: 'new' },
   ];
 
   function headerHTML() {
@@ -122,22 +122,22 @@
         <a class="logo" href="index.html" aria-label="Luma home"><img class="logo-dark" src="assets/img/logo-black.svg" alt="Luma" width="116" height="23"><img class="logo-light" src="assets/img/logo-white.svg" alt="Luma" width="116" height="23"></a>
         <nav class="main-nav" aria-label="Main">
           <ul>
-            <li><a href="about.html" ${page === 'about' ? 'aria-current="page"' : ''}>About</a></li>
+            <li><a href="about.html" data-nav="about">About</a></li>
             <li class="has-mega">
               <button type="button" class="mega-trigger" aria-expanded="false" aria-controls="mega">Categories ${I.chevron}</button>
               <div class="mega" id="mega">
                 <div class="container mega-inner">
                   <div><p class="eyebrow">Shop by category</p><ul class="mega-list">${cats}</ul></div>
-                  <a class="mega-feature" href="shop.html?sort=newest">
+                  <a class="mega-feature" href="shop.html?new=1">
                     <img ${D.imgAttrs(D.story[0], 400, 280, '340px')} alt="" loading="lazy">
                     <span>New season arrivals ${I.arrow}</span>
                   </a>
                 </div>
               </div>
             </li>
-            <li><a href="shop.html" ${page === 'shop' ? 'aria-current="page"' : ''}>Shop All</a></li>
-            <li><a href="shop.html?sale=1">Sale</a></li>
-            <li><a href="shop.html?sort=newest">New In</a></li>
+            <li><a href="shop.html" data-nav="shop">Shop All</a></li>
+            <li><a href="shop.html?sale=1" data-nav="sale">Sale</a></li>
+            <li><a href="shop.html?new=1" data-nav="new">New In</a></li>
           </ul>
         </nav>
         <div class="header-actions">
@@ -168,7 +168,7 @@
         <button type="submit" class="icon-btn" aria-label="Search">${I.search}</button>
       </form>
       <nav aria-label="Mobile">
-        <ul class="drawer-links">${navLinks.map((l) => `<li><a href="${l.href}">${l.label}</a></li>`).join('')}</ul>
+        <ul class="drawer-links">${navLinks.map((l) => `<li><a href="${l.href}" data-nav="${l.key}">${l.label}</a></li>`).join('')}</ul>
         <p class="eyebrow drawer-eyebrow">Categories</p>
         <ul class="drawer-cats">${cats}</ul>
       </nav>
@@ -200,7 +200,7 @@
         <div><h2 class="footer-h">More</h2><ul>${cats2}</ul></div>
         <div><h2 class="footer-h">Luma</h2><ul>
           <li><a href="about.html">Our story</a></li>
-          <li><a href="shop.html?sort=newest">New arrivals</a></li>
+          <li><a href="shop.html?new=1">New arrivals</a></li>
           <li><a href="shop.html?sale=1">Sale</a></li>
           <li><a href="wishlist.html">Wishlist</a></li>
           <li><a href="cart.html">Cart</a></li>
@@ -231,6 +231,13 @@
     }
     wireHeader();
     updateCounts();
+    // highlight where you are: About, Shop All, Sale or New In
+    const q = params();
+    setNavCurrent(page === 'about' ? 'about' : page === 'shop' ? (q.get('sale') === '1' ? 'sale' : q.get('new') === '1' ? 'new' : 'shop') : '');
+  }
+
+  function setNavCurrent(key) {
+    $$('[data-nav]').forEach((a) => { if (a.dataset.nav === key) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   }
 
   function updateCounts() {
@@ -428,7 +435,7 @@
     inp.value = '';
   });
 
-  window.Luma = { D, Store, I, $, $$, money, esc, byId, catBySlug, priceOf, params, cardHTML, priceHTML, toast, SHIPPING };
+  window.Luma = { D, Store, I, $, $$, money, esc, byId, catBySlug, priceOf, params, cardHTML, priceHTML, toast, SHIPPING, setNavCurrent };
 
   mountLayout();
 })();

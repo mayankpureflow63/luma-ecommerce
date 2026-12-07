@@ -67,7 +67,7 @@
     </div>
 
     ${picks.length ? `<section style="padding-bottom:var(--space-section)" aria-labelledby="more-title">
-      <div class="section-head"><div><p class="eyebrow">Keep exploring</p><h2 id="more-title">New this season</h2></div><a class="text-link" href="shop.html?sort=newest">Shop new arrivals ${I.arrow}</a></div>
+      <div class="section-head"><div><p class="eyebrow">Keep exploring</p><h2 id="more-title">New this season</h2></div><a class="text-link" href="shop.html?new=1">Shop new arrivals ${I.arrow}</a></div>
       <div class="grid-products">${picks.map(cardHTML).join('')}</div>
     </section>` : ''}`;
 })();

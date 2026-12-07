@@ -1,5 +1,5 @@
 (function () {
-  const { D, $, $$, cardHTML, esc, money, priceOf, catBySlug, I, params } = window.Luma;
+  const { D, $, $$, cardHTML, esc, money, priceOf, catBySlug, I, params, setNavCurrent } = window.Luma;
 
   /* ---------- colour families ---------- */
   const FAMILIES = [
@@ -52,9 +52,12 @@
     colors: list('color'),
     max: Math.min(MAX, Number(P.get('max')) || MAX),
     sale: P.get('sale') === '1',
+    fresh: P.get('new') === '1',
     stock: P.get('stock') === '1',
-    sort: P.get('sort') || 'featured',
+    sort: P.get('sort') || (P.get('sale') === '1' ? 'discount' : P.get('new') === '1' ? 'newest' : 'featured'),
   };
+  const isNew = (p) => p.tags.includes('new');
+  const discountOf = (p) => (p.sale != null ? Math.round((1 - p.sale / p.price) * 100) : 0);
 
   /* ---------- build filter UI ---------- */
   const countIn = (fn) => D.products.filter(fn).length;
@@ -100,6 +103,7 @@
       (!state.colors.length || p._fam.some((f) => state.colors.includes(f))) &&
       priceOf(p) <= state.max &&
       (!state.sale || p.sale != null) &&
+      (!state.fresh || isNew(p)) &&
       (!state.stock || p.stock) &&
       matchesQuery(p, state.q));
 
@@ -123,6 +127,7 @@
     if (state.colors.length) u.set('color', state.colors.join(','));
     if (state.max < MAX) u.set('max', state.max);
     if (state.sale) u.set('sale', '1');
+    if (state.fresh) u.set('new', '1');
     if (state.stock) u.set('stock', '1');
     if (state.sort !== 'featured') u.set('sort', state.sort);
     const qs = u.toString();
@@ -139,15 +144,44 @@
     none.hidden = !!items.length;
     $('#result-count').textContent = `${items.length} ${items.length === 1 ? 'product' : 'products'}`;
 
-    // heading & breadcrumb
+    // heading, breadcrumb, menu highlight — Sale and New In are their own collections
     const single = state.cats.length === 1 ? catBySlug(state.cats[0]) : null;
-    $('#shop-title').textContent = single ? single.name : state.sale ? 'Sale' : state.sort === 'newest' && !state.cats.length ? 'New in' : 'Shop all';
-    $('#shop-blurb').textContent = single ? single.blurb : state.sale ? 'Premium pieces at even better prices, while stocks last.' : 'Every Luma piece, from first layer to final stride.';
+    const mode = state.sale ? 'sale' : state.fresh ? 'new' : 'shop';
+    const pool = D.products.filter((p) => (mode === 'sale' ? p.sale != null : mode === 'new' ? isNew(p) : true));
+    const COPY = {
+      sale: { title: 'Sale', eyebrow: 'Limited time', blurb: 'Premium pieces at even better prices, while stocks last.' },
+      new: { title: 'New in', eyebrow: 'New season · AW26', blurb: 'Fresh fabrics, new fits and the latest colours, just landed.' },
+    };
+    const head = $('#page-head');
+    head.classList.toggle('is-collection', mode !== 'shop');
+    head.dataset.mode = mode;
+    const eb = $('#collection-eyebrow');
+    eb.hidden = mode === 'shop';
+    if (mode !== 'shop') eb.textContent = COPY[mode].eyebrow + (single ? ' · ' + single.name : '');
+    $('#shop-title').textContent = mode !== 'shop' ? COPY[mode].title : single ? single.name : 'Shop all';
+    $('#shop-blurb').textContent = mode !== 'shop' ? COPY[mode].blurb : single ? single.blurb : 'Every Luma piece, from first layer to final stride.';
+    const stats = $('#collection-stats');
+    stats.hidden = mode === 'shop';
+    if (mode === 'sale') {
+      const best = Math.max(...pool.map(discountOf));
+      stats.innerHTML = `<div><dt>Up to</dt><dd>${best}% off</dd></div><div><dt>Styles reduced</dt><dd>${pool.length}</dd></div>`;
+    } else if (mode === 'new') {
+      stats.innerHTML = `<div><dt>New styles</dt><dd>${pool.length}</dd></div><div><dt>Categories</dt><dd>${new Set(pool.map((p) => p.cat)).size}</dd></div>`;
+    }
     const cc = $('#crumb-cat');
-    cc.hidden = !single;
-    if (single) { cc.firstElementChild.textContent = single.name; $('#crumb-shop').removeAttribute('aria-current'); }
-    document.title = (single ? single.name : 'Shop all') + ' — Luma';
-    $$('#cat-pills .pill').forEach((p) => p.setAttribute('aria-current', String(single ? p.dataset.pill === single.slug : !state.cats.length && p.dataset.pill === '')));
+    const crumbLabel = mode !== 'shop' ? COPY[mode].title : single ? single.name : '';
+    cc.hidden = !crumbLabel;
+    if (crumbLabel) cc.firstElementChild.textContent = crumbLabel;
+    document.title = (mode !== 'shop' ? COPY[mode].title + (single ? ' · ' + single.name : '') : single ? single.name : 'Shop all') + ' — Luma';
+    setNavCurrent(mode);
+    // category pills: only categories that exist in this collection; links keep the collection
+    const keep = mode === 'sale' ? 'sale=1&' : mode === 'new' ? 'new=1&' : '';
+    $$('#cat-pills .pill').forEach((p) => {
+      const slug = p.dataset.pill;
+      p.hidden = !!slug && !pool.some((x) => x.cat === slug);
+      p.href = 'shop.html' + (slug ? '?' + keep + 'cat=' + slug : keep ? '?' + keep.slice(0, -1) : '');
+      p.setAttribute('aria-current', String(single ? slug === single.slug : !state.cats.length && slug === ''));
+    });
 
     // search note
     const sn = $('#search-note');
@@ -162,6 +196,7 @@
     state.colors.forEach((c) => chips.push(chip(FAMILIES.find((f) => f.key === c)?.name || c, () => (state.colors = state.colors.filter((x) => x !== c)))));
     if (state.max < MAX) chips.push(chip(`Up to ${money(state.max)}`, () => (state.max = MAX)));
     if (state.sale) chips.push(chip('On sale', () => (state.sale = false)));
+    if (state.fresh) chips.push(chip('New in', () => (state.fresh = false)));
     if (state.stock) chips.push(chip('In stock', () => (state.stock = false)));
     const af = $('#active-filters');
     af.innerHTML = chips.map((c, i) => `<button type="button" class="chip" data-chip="${i}" aria-label="Remove filter: ${esc(c.label)}">${esc(c.label)} ${I.close}</button>`).join('') +
@@ -185,7 +220,7 @@
           <p>${state.q ? `We couldn’t find anything for “${esc(state.q)}” with these filters.` : 'No products match all of these filters.'} Try removing a filter, checking the spelling or searching for something broader, like “tee” or “running”.</p>
           <div class="btns">
             <button class="btn btn-dark" type="button" data-reset>Clear all filters</button>
-            <a class="btn btn-outline" href="shop.html?sort=newest">See new arrivals</a>
+            <a class="btn btn-outline" href="shop.html?new=1">See new arrivals</a>
           </div>
           <div class="empty-suggest">
             <h3>You might like</h3>
@@ -198,7 +233,7 @@
 
   const update = () => { writeURL(); render(); };
   const reset = () => {
-    Object.assign(state, { q: '', cats: [], sizes: [], colors: [], max: MAX, sale: false, stock: false });
+    Object.assign(state, { q: '', cats: [], sizes: [], colors: [], max: MAX, sale: false, fresh: false, stock: false, sort: 'featured' });
     sync(); update();
   };
 

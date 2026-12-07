@@ -13,7 +13,7 @@
           <div class="empty-icon">${I.heart}</div>
           <h2>Your wishlist is empty</h2>
           <p>Tap the heart on any product to save it here for later. Your wishlist stays saved on this device.</p>
-          <div class="btns"><a class="btn btn-dark" href="shop.html">Discover products</a><a class="btn btn-outline" href="shop.html?sort=newest">New arrivals</a></div>
+          <div class="btns"><a class="btn btn-dark" href="shop.html">Discover products</a><a class="btn btn-outline" href="shop.html?new=1">New arrivals</a></div>
           <div class="empty-suggest"><h3>Fresh this season</h3><div class="grid-products">${picks.map(cardHTML).join('')}</div></div>
         </div>`;
       return;
