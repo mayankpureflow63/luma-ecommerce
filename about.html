@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=25">
+  <link rel="stylesheet" href="assets/css/styles.css?v=27">
 </head>
 <body data-page="about">
   <div id="site-header-slot"></div>
@@ -127,8 +127,7 @@
     </section>
 
     <!-- CTA: black campaign panel -->
-    <section class="section cta-section" aria-labelledby="cta-title">
-      <div class="container">
+    <section class="cta-section" aria-labelledby="cta-title">
         <div class="cta-panel">
           <div class="cta-media">
             <img id="about-cta-img" alt="Two athletes in matching black and lilac Luma training kits" loading="lazy">
@@ -150,19 +149,18 @@
             </div>
           </div>
         </div>
-      </div>
     </section>
   </main>
 
   <div id="site-footer-slot"></div>
 
-  <script src="assets/js/data.js?v=25"></script>
-  <script src="assets/js/core.js?v=25"></script>
+  <script src="assets/js/data.js?v=27"></script>
+  <script src="assets/js/core.js?v=27"></script>
   <script>
     (function () {
       var D = window.LUMA_DATA;
       D.setImg(document.getElementById('about-story-img'), D.about[0], 600, 750, '(min-width: 900px) 38vw, 100vw');
-      D.setImg(document.getElementById('about-cta-img'), D.about[1], 800, 550, '(min-width: 900px) 56vw, 100vw');
+      D.setImg(document.getElementById('about-cta-img'), D.about[1], 800, 550, '(min-width: 1100px) 60vw, 100vw');
     })();
   </script>
 </body>
