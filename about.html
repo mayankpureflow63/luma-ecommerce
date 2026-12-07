@@ -18,11 +18,13 @@
 
   <main id="main">
     <section class="about-hero" aria-labelledby="about-title">
-      <img id="about-hero-img" alt="">
+      <picture>
+        <source srcset="assets/img/hero-about.webp" type="image/webp">
+        <img src="assets/img/hero-about.jpg" alt="Athlete sprinting in black and lilac Luma training wear" width="1672" height="941" fetchpriority="high">
+      </picture>
       <div class="container">
-        <p class="eyebrow">About Luma · Since 2002</p>
-        <h1 id="about-title">Premium, within reach.</h1>
-        <p>For more than two decades we’ve made sportswear that looks and feels like luxury, at prices real people can pay. This is how we got here, and what keeps us going.</p>
+        <p class="eyebrow">Since 2002</p>
+        <h1 id="about-title">Luxury feel. <em>Real prices.</em></h1>
       </div>
     </section>
 
@@ -119,7 +121,6 @@
   <script>
     (function () {
       var D = window.LUMA_DATA;
-      document.getElementById('about-hero-img').src = D.imageUrl(D.about[2], 2000);
       document.getElementById('about-story-img').src = D.imageUrl(D.about[0], 800, 1000);
       document.getElementById('about-cta-img').src = D.imageUrl(D.about[1], 1200, 825);
     })();
