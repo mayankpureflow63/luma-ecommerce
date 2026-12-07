@@ -2,7 +2,9 @@
 
 A complete e-commerce website for **Luma**, a sportswear brand founded in 2002 that sits between luxury and affordable. The full journey works, from landing page to order confirmation.
 
-**Live preview:** https://mayankpureflow63.github.io/luma-ecommerce/
+**Live site (Vercel):** https://luma-ecommerce-gold.vercel.app/
+
+**Live preview (GitHub Pages):** https://mayankpureflow63.github.io/luma-ecommerce/
 
 **Source code:** https://github.com/mayankpureflow63/luma-ecommerce
 
