@@ -320,6 +320,21 @@
     else if (p.tags.includes('best') && p.stock) b.push('<span class="tag">Best seller</span>');
     return b.length ? `<div class="card-tags">${b.join('')}</div>` : '';
   }
+  // Quick add: pick a size straight from the card (first colour), no product page needed
+  const shortSize = (s) => s.replace(/^UK /, '').replace(/ \(.*\)$/, '');
+  function quickAddHTML(p) {
+    if (!p.stock) return '';
+    const one = p.sizes.length === 1;
+    return `
+        <button class="qa-toggle" type="button" data-qa-toggle aria-expanded="false" aria-label="Quick add: ${esc(p.name)}">${I.plus}</button>
+        <div class="quick-add" role="group" aria-label="Quick add ${esc(p.name)}">
+          <span class="qa-label">Quick add</span>
+          <div class="qa-sizes">${one
+            ? `<button type="button" class="qa-one" data-qa="${p.id}" data-size="${esc(p.sizes[0])}" aria-label="Add ${esc(p.name)} to cart">${I.bag} Add</button>`
+            : p.sizes.map((s) => `<button type="button" data-qa="${p.id}" data-size="${esc(s)}" aria-label="Add ${esc(p.name)}, size ${esc(s)}, to cart">${esc(shortSize(s))}</button>`).join('')}</div>
+        </div>`;
+  }
+
   function cardHTML(p) {
     const cat = catBySlug(p.cat);
     const wished = Store.inWishlist(p.id);
@@ -332,6 +347,7 @@
         </a>
         ${badgesHTML(p)}
         <button class="wish-btn" type="button" data-wish="${p.id}" aria-pressed="${wished}" aria-label="${wished ? 'Remove from' : 'Add to'} wishlist: ${esc(p.name)}">${I.heart}</button>
+        ${quickAddHTML(p)}
       </div>
       <div class="card-body">
         <p class="card-cat">${esc(cat.name)}</p>
@@ -343,6 +359,33 @@
       </div>
     </article>`;
   }
+
+  // quick add: open on touch screens, add a size to the cart
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-qa-toggle]');
+    if (t) {
+      e.preventDefault();
+      const card = t.closest('.card');
+      const open = !card.classList.contains('qa-open');
+      $$('.card.qa-open').forEach((c) => { c.classList.remove('qa-open'); $('[data-qa-toggle]', c).setAttribute('aria-expanded', 'false'); });
+      card.classList.toggle('qa-open', open);
+      t.setAttribute('aria-expanded', String(open));
+      return;
+    }
+    const b = e.target.closest('[data-qa]');
+    if (!b) { if (!e.target.closest('.quick-add')) $$('.card.qa-open').forEach((c) => c.classList.remove('qa-open')); return; }
+    e.preventDefault();
+    const p = byId(b.dataset.qa);
+    const color = p.colors[0].name;
+    const r = Store.addToCart(p.id, b.dataset.size, color, 1);
+    if (!r.ok) { toast(r.msg); return; }
+    b.classList.add('is-added');
+    setTimeout(() => b.classList.remove('is-added'), 1200);
+    $$('[data-cart-count]').forEach((x) => { x.classList.remove('bump'); void x.offsetWidth; x.classList.add('bump'); });
+    const card = b.closest('.card');
+    if (card) setTimeout(() => card.classList.remove('qa-open'), 600);
+    toast(`Added ${esc(p.name)} (${esc(b.dataset.size)}, ${esc(color)})`, { href: 'cart.html', label: 'View cart' });
+  });
 
   // delegated wishlist toggles on cards
   document.addEventListener('click', (e) => {

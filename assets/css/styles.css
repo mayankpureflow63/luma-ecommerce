@@ -235,6 +235,41 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .wish-btn:hover { transform: scale(1.08); }
 .wish-btn[aria-pressed="true"] svg, .wish-toggle[aria-pressed="true"] svg { fill: var(--accent); stroke: var(--black); }
 .card-body { padding-top: 14px; display: grid; gap: 4px; }
+
+/* quick add — slides up over the photo on hover (desktop) or after tapping + (touch) */
+.quick-add {
+  position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 3;
+  display: grid; gap: 8px;
+  padding: 10px; border-radius: 8px; background: rgba(255,255,255,.97);
+  box-shadow: 0 10px 28px -10px rgba(10,10,10,.28);
+  opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .25s var(--ease), transform .3s var(--ease);
+}
+@media (hover: hover) {
+  .card:hover .quick-add, .card:focus-within .quick-add { opacity: 1; transform: none; pointer-events: auto; }
+}
+.card.qa-open .quick-add { opacity: 1; transform: none; pointer-events: auto; }
+.qa-label { padding-left: 2px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--g700); white-space: nowrap; }
+.qa-sizes { display: grid; grid-template-columns: repeat(auto-fit, minmax(26px, 1fr)); gap: 4px; }
+.qa-sizes button {
+  min-width: 0; height: 32px; padding: 0 2px; border: 1px solid var(--g300); border-radius: 4px; background: var(--white);
+  font-size: 12px; font-weight: 600; color: var(--black); display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.qa-sizes button:hover { background: var(--black); border-color: var(--black); color: var(--white); }
+.qa-sizes button.is-added { background: var(--accent); border-color: var(--accent); color: var(--black); }
+.qa-sizes .qa-one { padding: 0 14px; grid-column: 1 / -1; }
+@media (max-width: 599px) {
+  .quick-add { left: 6px; right: 6px; bottom: 6px; padding: 8px; gap: 6px; }
+  .qa-sizes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .qa-sizes button { height: 34px; }
+}
+.qa-sizes .qa-one svg { width: 16px; height: 16px; }
+.qa-toggle { display: none; position: absolute; right: 8px; bottom: 8px; z-index: 4; width: 40px; height: 40px; border-radius: 50%; background: var(--white); color: var(--black); place-items: center; box-shadow: 0 4px 14px rgba(0,0,0,.14); transition: transform .2s, background .2s; }
+.qa-toggle svg { width: 20px; height: 20px; }
+@media (hover: none) {
+  .qa-toggle { display: grid; }
+  .card.qa-open .qa-toggle { opacity: 0; pointer-events: none; }
+}
 .card-cat { font-size: var(--fs-xs); color: var(--g500); letter-spacing: .06em; text-transform: uppercase; }
 .card-title { font-family: var(--font-body); font-size: clamp(.92rem, .88rem + .2vw, 1.02rem); font-weight: 600; letter-spacing: 0; line-height: 1.35; font-stretch: 100%; }
 .card-title a::after { content: ''; position: absolute; inset: 0; z-index: 0; }
