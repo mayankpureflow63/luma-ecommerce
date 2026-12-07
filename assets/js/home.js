@@ -9,7 +9,7 @@
     const items = D.products.filter((p) => p.cat === c.slug);
     const cover = items[0];
     return `<a class="cat-tile" href="shop.html?cat=${c.slug}">
-      <img ${D.imgAttrs(cover.images[0], 360, 480, '(min-width: 1200px) 16vw, (min-width: 768px) 31vw, 48vw')} alt="" loading="lazy">
+      <span class="cat-tile-media"><img ${D.imgAttrs(cover.images[0], 360, 450, '(min-width: 1200px) 16vw, (min-width: 768px) 31vw, 48vw')} alt="" loading="lazy"></span>
       <div class="cat-tile-body"><h3>${esc(c.name)}<span class="count">${items.length} styles</span></h3>
       <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </a>`;

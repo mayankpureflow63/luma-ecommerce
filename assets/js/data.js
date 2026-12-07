@@ -302,6 +302,10 @@
       sizes: SIZES.one, colors: [C.yellow], material: '100% cotton canvas', fit: 'Adjustable strap-back', care: CARE.cap, stock: true, tags: [] },
   ];
 
+  // Products that have studio photos in assets/img/products/<id>-1.webp / -2.webp (900x1125, plus -sm 450x563)
+  // All 53 products now have studio photos (generated in ChatGPT, backdrop normalised to #ECEBE8).
+  const STUDIO = P.map((p) => p.id);
+
   // SKU: LM-<CAT>-<NNN>
   const catCode = { 't-shirts': 'TS', shirts: 'SH', pants: 'PT', jeans: 'JN', shoes: 'FW', socks: 'SK', hoodies: 'HD', jackets: 'JK', shorts: 'SR', activewear: 'AW', bags: 'BG', caps: 'CP' };
   const counters = {};
@@ -309,14 +313,23 @@
     counters[p.cat] = (counters[p.cat] || 0) + 1;
     p.sku = 'LM-' + catCode[p.cat] + '-' + String(100 + counters[p.cat] * 7).padStart(3, '0');
     p.order = i; // used for "newest" sort (higher = newer)
+    // studio photos (generated, identical backdrop) replace the stock photos where available
+    if (STUDIO.includes(p.id)) p.images = [1, 2].map((n) => 'assets/img/products/' + p.id + '-' + n + '.webp');
   });
 
   window.LUMA_DATA = {
     categories: CATEGORIES,
     products: P,
-    imageUrl: (src, w = 800, h) => src + '?auto=format&fit=crop&q=85&w=' + w + (h ? '&h=' + h : ''),
+    imageUrl: (src, w = 800, h) => {
+      if (!src.startsWith('http')) return w <= 300 ? src.replace(/\.webp$/, '-sm.webp') : src; // local studio photo
+      return src + '?auto=format&fit=crop&q=85&w=' + w + (h ? '&h=' + h : '');
+    },
     // src + srcset + sizes so every screen (incl. retina / 4K) gets a crisp image of the right size
     imgAttrs(src, w, h, sizes) {
+      if (!src.startsWith('http')) {
+        const sm = src.replace(/\.webp$/, '-sm.webp');
+        return 'src="' + (w <= 300 ? sm : src) + '" srcset="' + sm + ' 450w, ' + src + ' 900w" sizes="' + sizes + '"';
+      }
       const steps = [1, 1.5, 2, 2.5];
       const set = steps.map((m) => { const W = Math.round(w * m); const H = h ? Math.round(h * m) : 0; return this.imageUrl(src, W, H || undefined) + ' ' + W + 'w'; }).join(', ');
       return 'src="' + this.imageUrl(src, w, h) + '" srcset="' + set + '" sizes="' + sizes + '"';

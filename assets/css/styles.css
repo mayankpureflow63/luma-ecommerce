@@ -304,16 +304,16 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .cat-grid { display: grid; gap: clamp(10px, 1.4vw, 18px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 768px) { .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1200px) { .cat-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-.cat-tile { position: relative; display: block; aspect-ratio: 3/4; border-radius: var(--radius-lg); overflow: hidden; background: var(--g100); color: var(--white); isolation: isolate; }
-.cat-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .7s var(--ease); }
-.cat-tile::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(10,10,10,.72) 0%, rgba(10,10,10,0) 55%); }
+.cat-tile { display: flex; flex-direction: column; gap: 10px; color: var(--black); }
+.cat-tile-media { display: block; aspect-ratio: 4/5; border-radius: var(--radius-lg); overflow: hidden; background: var(--studio); }
+.cat-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
 .cat-tile:hover img { transform: scale(1.05); }
-.cat-tile-body { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(12px, 1.4vw, 18px); display: flex; justify-content: space-between; align-items: end; gap: 8px; }
-.cat-tile h3 { font-size: clamp(1rem, .9rem + .5vw, 1.25rem); font-stretch: 110%; }
-.cat-tile .count { font-size: var(--fs-xs); color: #dcdcd8; display: block; margin-top: 4px; font-family: var(--font-body); font-weight: 500; letter-spacing: 0; }
-.cat-tile .go { width: 36px; height: 36px; border-radius: 50%; background: var(--white); color: var(--black); display: grid; place-items: center; flex: none; transition: background .2s; }
-.cat-tile:hover .go { background: var(--accent); }
-.cat-tile .go svg { width: 18px; height: 18px; }
+.cat-tile-body { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.cat-tile h3 { font-size: clamp(.95rem, .85rem + .4vw, 1.15rem); font-stretch: 108%; }
+.cat-tile .count { font-size: var(--fs-xs); color: var(--g500); display: block; margin-top: 3px; font-family: var(--font-body); font-weight: 500; letter-spacing: 0; font-stretch: 100%; }
+.cat-tile .go { width: 34px; height: 34px; border-radius: 50%; background: var(--black); color: var(--white); display: grid; place-items: center; flex: none; transition: background .2s, color .2s; }
+.cat-tile:hover .go { background: var(--accent); color: var(--black); }
+.cat-tile .go svg { width: 17px; height: 17px; }
 
 /* tabs */
 .tabs { display: inline-flex; gap: 4px; padding: 4px; background: var(--g100); border-radius: 999px; }
