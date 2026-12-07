@@ -285,12 +285,8 @@ body.has-hero .hero-inner, body.has-hero .about-hero .container { padding-top: c
   .qa-sizes button { height: 34px; }
 }
 .qa-sizes .qa-one svg { width: 16px; height: 16px; }
-.qa-toggle { display: none; position: absolute; right: 8px; bottom: 8px; z-index: 4; width: 40px; height: 40px; border-radius: 50%; background: var(--white); color: var(--black); place-items: center; box-shadow: 0 4px 14px rgba(0,0,0,.14); transition: transform .2s, background .2s; }
-.qa-toggle svg { width: 20px; height: 20px; }
-@media (hover: none) {
-  .qa-toggle { display: grid; }
-  .card.qa-open .qa-toggle { opacity: 0; pointer-events: none; }
-}
+/* touch screens: tapping the photo opens quick add and shows the second photo, like hover on desktop */
+.card.qa-open .img-b { opacity: 1; }
 .card-cat { font-size: var(--fs-xs); color: var(--g500); letter-spacing: .06em; text-transform: uppercase; }
 .card-title { font-family: var(--font-body); font-size: clamp(.92rem, .88rem + .2vw, 1.02rem); font-weight: 600; letter-spacing: 0; line-height: 1.35; font-stretch: 100%; }
 .card-title a::after { content: ''; position: absolute; inset: 0; z-index: 0; }

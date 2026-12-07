@@ -336,7 +336,6 @@
     if (!p.stock) return '';
     const one = p.sizes.length === 1;
     return `
-        <button class="qa-toggle" type="button" data-qa-toggle aria-expanded="false" aria-label="Quick add: ${esc(p.name)}">${I.plus}</button>
         <div class="quick-add" role="group" aria-label="Quick add ${esc(p.name)}">
           <span class="qa-label">Quick add</span>
           <div class="qa-sizes">${one
@@ -370,17 +369,19 @@
     </article>`;
   }
 
-  // quick add: open on touch screens, add a size to the cart
+  // quick add. Desktop: shows on hover. Touch screens: the first tap on the photo shows it
+  // (like hover), a second tap on the photo opens the product page.
+  const isTouch = () => window.matchMedia('(hover: none)').matches;
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-qa-toggle]');
-    if (t) {
-      e.preventDefault();
-      const card = t.closest('.card');
-      const open = !card.classList.contains('qa-open');
-      $$('.card.qa-open').forEach((c) => { c.classList.remove('qa-open'); $('[data-qa-toggle]', c).setAttribute('aria-expanded', 'false'); });
-      card.classList.toggle('qa-open', open);
-      t.setAttribute('aria-expanded', String(open));
-      return;
+    const photo = e.target.closest('.card-media > a');
+    if (photo && isTouch()) {
+      const card = photo.closest('.card');
+      if ($('.quick-add', card) && !card.classList.contains('qa-open')) {
+        e.preventDefault();
+        $$('.card.qa-open').forEach((c) => c.classList.remove('qa-open'));
+        card.classList.add('qa-open');
+        return;
+      }
     }
     const b = e.target.closest('[data-qa]');
     if (!b) { if (!e.target.closest('.quick-add')) $$('.card.qa-open').forEach((c) => c.classList.remove('qa-open')); return; }
