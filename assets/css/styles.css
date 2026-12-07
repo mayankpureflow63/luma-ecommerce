@@ -26,7 +26,7 @@
   --radius: 4px;
   --radius-lg: 10px;
   --header-h: 68px;
-  --chrome-h: 102px; /* announcement bar + header, so heroes fill exactly one screen */
+  --chrome-h: 68px; /* header height, so heroes fill exactly one screen */
   --ease: cubic-bezier(.2, .7, .2, 1);
 
   --fs-xs: .75rem;
@@ -108,18 +108,13 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .badge.bump { animation: bump .4s var(--ease); }
 @keyframes bump { 40% { transform: scale(1.35); } }
 
-/* ---------- announcement + header ---------- */
-.announce { background: var(--black); color: var(--white); font-size: var(--fs-xs); letter-spacing: .06em; }
-.announce-inner { display: flex; justify-content: center; align-items: center; gap: 4px 12px; flex-wrap: wrap; min-height: 34px; padding-block: 6px; text-align: center; }
-.announce-sep { color: var(--accent); }
-@media (max-width: 559px) { .announce-sep, .announce-inner span:last-child { display: none; } }
-
+/* ---------- header ---------- */
 .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
 .site-header.is-scrolled { border-bottom-color: var(--g200); }
 .logo .logo-light { display: none; }
 
 /* transparent header over the hero (home, about); turns solid on scroll, search or menu */
-body.has-hero { --chrome-h: 34px; }
+body.has-hero { --chrome-h: 0px; }
 body.has-hero main { margin-top: calc(-1 * var(--header-h)); }
 body.has-hero .hero-inner, body.has-hero .about-hero .container { padding-top: calc(var(--header-h) + clamp(32px, 5vw, 80px)); }
 @media (max-width: 899px), (max-aspect-ratio: 5/4) {

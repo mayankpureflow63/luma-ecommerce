@@ -115,9 +115,6 @@
     const cats = D.categories.map((c) => `<li><a href="shop.html?cat=${c.slug}">${esc(c.name)}</a></li>`).join('');
     return `
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="announce" role="note"><div class="container announce-inner">
-      <span>Free shipping on orders over ${money(SHIPPING.freeOver)}</span><span class="announce-sep" aria-hidden="true">·</span><span>30-day easy returns</span>
-    </div></div>
     <header class="site-header" id="site-header">
       <div class="container header-inner">
         <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">${I.menu}</button>
