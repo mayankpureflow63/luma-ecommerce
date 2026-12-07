@@ -121,7 +121,7 @@
     <header class="site-header" id="site-header">
       <div class="container header-inner">
         <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">${I.menu}</button>
-        <a class="logo" href="index.html" aria-label="Luma home"><img src="assets/img/logo-black.svg" alt="Luma" width="116" height="23"></a>
+        <a class="logo" href="index.html" aria-label="Luma home"><img class="logo-dark" src="assets/img/logo-black.svg" alt="Luma" width="116" height="23"><img class="logo-light" src="assets/img/logo-white.svg" alt="Luma" width="116" height="23"></a>
         <nav class="main-nav" aria-label="Main">
           <ul>
             <li><a href="shop.html" ${page === 'shop' ? 'aria-current="page"' : ''}>Shop All</a></li>
@@ -226,6 +226,11 @@
     const f = document.getElementById('site-footer-slot');
     if (h) h.outerHTML = headerHTML();
     if (f) f.outerHTML = footerHTML();
+    // pages that open with a full-screen photo get a transparent header over it
+    if (document.querySelector('main .hero, main .about-hero')) {
+      document.body.classList.add('has-hero');
+      $('#site-header').classList.add('is-overlay');
+    }
     wireHeader();
     updateCounts();
   }
@@ -247,7 +252,13 @@
   function wireHeader() {
     // sticky shadow
     const header = $('#site-header');
-    const onScroll = () => header && header.classList.toggle('is-scrolled', window.scrollY > 8);
+    const onScroll = () => {
+      if (!header) return;
+      const scrolled = window.scrollY > 8;
+      header.classList.toggle('is-scrolled', scrolled);
+      // transparent only while sitting on the hero with nothing open
+      header.classList.toggle('is-clear', header.classList.contains('is-overlay') && !scrolled && $('#search-panel').hidden);
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
@@ -256,6 +267,7 @@
     const toggle = $('.search-toggle');
     const openSearch = (open) => {
       panel.hidden = !open;
+      onScroll();
       toggle.setAttribute('aria-expanded', String(open));
       if (open) { const q = params().get('q'); const inp = $('#site-search'); if (q) inp.value = q; inp.focus(); }
     };
