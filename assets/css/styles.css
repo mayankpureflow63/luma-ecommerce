@@ -682,16 +682,55 @@ fieldset.co-step { margin: 0; min-width: 0; }
   .about-hero::after { background: linear-gradient(0deg, rgba(5,3,7,.9) 0%, rgba(5,3,7,.35) 45%, rgba(5,3,7,0) 70%); }
   .about-hero .container { justify-content: flex-end; }
 }
-.big-quote { font-family: var(--font-display); font-weight: 800; font-stretch: 112%; font-size: clamp(1.6rem, 1rem + 2.6vw, 3.2rem); line-height: 1.12; letter-spacing: -.02em; max-width: 22ch; }
-.big-quote em { font-style: normal; background: linear-gradient(transparent 62%, var(--accent) 62%); }
-.position-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: clamp(28px, 4vw, 48px); }
-.pos-card { border: 1px solid var(--g200); border-radius: var(--radius-lg); padding: clamp(22px, 2.6vw, 34px); }
-.pos-card.dark { background: var(--black); color: var(--white); border-color: var(--black); }
-.pos-card.dark p { color: #bdbdb8; }
-.pos-card.accent { background: var(--accent); border-color: var(--accent); }
-.pos-card h3 { font-size: 1.3rem; font-stretch: 108%; margin: 12px 0 10px; }
-.pos-card p { color: var(--g700); font-size: .95rem; }
-.pos-card .eyebrow { color: inherit; opacity: .7; }
+/* about: where we sit — editorial statements + price-positioning scale */
+.where-head { display: grid; gap: 20px 64px; align-items: end; padding-bottom: clamp(32px, 4vw, 56px); }
+@media (min-width: 900px) { .where-head { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } }
+.where-head h2 { font-size: clamp(2.2rem, 1.2rem + 3.4vw, 4rem); line-height: 1; margin-top: 16px; max-width: 13ch; }
+.where-lead { color: var(--g500); font-size: var(--fs-lg); max-width: 40ch; }
+.where-cols { display: grid; border-top: 1px solid var(--g200); border-bottom: 1px solid var(--g200); }
+@media (min-width: 900px) { .where-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.where-cols li { position: relative; padding: clamp(28px, 3vw, 48px) clamp(4px, 2.4vw, 40px); }
+.where-cols li + li { border-top: 1px solid var(--g200); }
+@media (min-width: 900px) {
+  .where-cols li + li { border-top: 0; border-left: 1px solid var(--g200); }
+  .where-cols li:first-child { padding-left: 0; }
+  .where-cols li:last-child { padding-right: 0; }
+}
+.where-cols li.is-focus { background: #f8f5ff; }
+@media (max-width: 899px) { .where-cols li.is-focus { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); } }
+.where-cols li.is-focus::before { content: ''; position: absolute; top: -1px; left: clamp(4px, 2.4vw, 40px); width: 24px; height: 3px; background: var(--accent); transition: width .3s var(--ease); }
+@media (max-width: 899px) { .where-cols li.is-focus::before { left: var(--gutter); } }
+.where-cols li.is-focus:hover::before { width: 48px; }
+.where-num { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--g500); }
+.where-num span { color: var(--black); font-family: var(--font-display); font-stretch: 112%; font-size: 12px; letter-spacing: .04em; }
+.where-num span::after { content: '/'; margin-left: 10px; color: var(--g300); font-family: var(--font-body); }
+.where-cols h3 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem); font-stretch: 115%; margin: 18px 0 12px; transition: transform .18s var(--ease); }
+.where-cols li:hover h3 { transform: translateY(-2px); }
+.where-cols li p:last-child { color: var(--g700); max-width: 36ch; font-size: .97rem; }
+
+.where-scale { margin-top: clamp(48px, 6vw, 88px); display: grid; gap: 28px 64px; align-items: center; }
+@media (min-width: 900px) { .where-scale { grid-template-columns: minmax(220px, .55fr) minmax(0, 1.45fr); } .where-note { grid-column: 2; } }
+.where-claim { margin-top: 10px; display: grid; gap: 6px; }
+.where-claim strong { font-family: var(--font-display); font-stretch: 115%; font-weight: 800; font-size: clamp(2.4rem, 1.6rem + 2.4vw, 3.6rem); line-height: 1; letter-spacing: -.02em; }
+.where-claim span { color: var(--g700); }
+.scale { position: relative; height: 96px; }
+.scale-track { position: absolute; left: 0; right: 0; top: 34px; height: 2px; background: var(--g200); }
+.scale-pay { position: absolute; left: 0; top: 0; height: 2px; width: var(--to); background: var(--black); }
+.scale-feel { position: absolute; top: 0; height: 2px; left: var(--from); width: calc(var(--to) - var(--from)); background: repeating-linear-gradient(90deg, var(--accent) 0 8px, transparent 8px 13px); }
+.scale-feel em { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #6f52d9; white-space: nowrap; }
+.scale-tick { position: absolute; top: 28px; left: var(--x); transform: translateX(-50%); display: grid; justify-items: center; text-align: center; gap: 2px; font-size: 12px; color: var(--g500); white-space: nowrap; }
+.scale-tick i { width: 14px; height: 14px; border-radius: 50%; background: var(--white); border: 2px solid var(--black); margin-bottom: 10px; }
+.scale-tick b { color: var(--black); font-size: 13px; font-weight: 700; }
+.scale-tick.is-first { transform: translateX(-7px); justify-items: start; text-align: left; }
+.scale-tick.is-last { transform: translateX(calc(-100% + 7px)); justify-items: end; text-align: right; }
+.scale-tick.is-luma { top: 24px; }
+.scale-tick.is-luma i { width: 22px; height: 22px; background: var(--accent); border-width: 2px; box-shadow: 0 0 0 5px rgba(185,165,243,.28); transition: transform .25s var(--ease); }
+.scale-tick.is-luma b { font-family: var(--font-display); font-stretch: 115%; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; }
+.scale:hover .scale-tick.is-luma i { transform: scale(1.08); }
+.where-note { font-size: var(--fs-xs); color: var(--g500); margin-top: -12px; }
+.scale .lbl-short { display: none; }
+@media (max-width: 599px) { .scale .lbl-long { display: none; } .scale .lbl-short { display: inline; } }
+
 .tl { display: grid; gap: 0; border-left: 2px solid var(--black); margin-left: 8px; }
 .tl li { position: relative; padding: 0 0 clamp(28px, 3vw, 40px) clamp(24px, 3vw, 40px); }
 .tl li::before { content: ''; position: absolute; left: -9px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--white); border: 2px solid var(--black); }

@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=13">
+  <link rel="stylesheet" href="assets/css/styles.css?v=15">
 </head>
 <body data-page="about">
   <div id="site-header-slot"></div>
@@ -30,27 +30,50 @@
       </div>
     </section>
 
-    <!-- Positioning -->
-    <section class="section" aria-labelledby="pos-title">
+    <!-- Positioning: "The space between" (layout direction from a ChatGPT design brief) -->
+    <section class="section where" aria-labelledby="pos-title">
       <div class="container">
-        <p class="eyebrow">Where we sit</p>
-        <h2 id="pos-title" class="big-quote" style="margin-top:14px">Between luxury and affordable, with <em>the best of both</em>.</h2>
-        <div class="position-grid">
-          <div class="pos-card">
-            <p class="eyebrow">What luxury gets right</p>
-            <h3>Fabric, fit and finish</h3>
-            <p>We use the same kinds of mills, technical fabrics and quality checks as premium labels. Bonded hems, flatlock seams and fabrics tested for 50+ washes come as standard.</p>
+        <div class="where-head">
+          <div>
+            <p class="eyebrow">Where we sit · Since 2002</p>
+            <h2 id="pos-title">Premium, without the premium tax.</h2>
           </div>
-          <div class="pos-card dark">
-            <p class="eyebrow">What we leave out</p>
-            <h3>The luxury mark-up</h3>
-            <p>No celebrity licensing fees and no layers of middlemen. We design in-house, sell mostly direct and keep our margins honest, so a ₹1,499 tee feels like a ₹4,000 one.</p>
+          <p class="where-lead">Great sportswear shouldn’t need a luxury budget. We keep everything luxury gets right, and leave out what it charges extra for.</p>
+        </div>
+
+        <ol class="where-cols">
+          <li>
+            <p class="where-num"><span>01</span> What we keep</p>
+            <h3>The craft.</h3>
+            <p>Better fabrics, considered fits and finishes that feel right. Bonded hems, flatlock seams and fabrics tested for 50+ washes.</p>
+          </li>
+          <li class="is-focus">
+            <p class="where-num"><span>02</span> What we remove</p>
+            <h3>The mark-up.</h3>
+            <p>No celebrity licensing. No layers of middlemen. We design in-house and sell direct, so the money goes into the product.</p>
+          </li>
+          <li>
+            <p class="where-num"><span>03</span> What you get</p>
+            <h3>The everyday.</h3>
+            <p>Premium pieces you’ll reach for again and again: on the track, in the gym and on the street.</p>
+          </li>
+        </ol>
+
+        <div class="where-scale">
+          <div class="where-scale-head">
+            <p class="eyebrow">The Luma position</p>
+            <p class="where-claim"><strong>₹1,499</strong><span>A tee that feels like ₹4,000.</span></p>
           </div>
-          <div class="pos-card accent">
-            <p class="eyebrow">What you get</p>
-            <h3>Pieces you actually wear</h3>
-            <p>Clean, confident designs that work on the track, in the gym and on the street, and that still look good after the hundredth wash.</p>
+          <div class="scale" role="img" aria-label="Price scale for a premium crew-neck tee: everyday basics around ₹499, Luma at ₹1,499, luxury labels from ₹4,000. Luma costs close to basics but feels close to luxury.">
+            <div class="scale-track">
+              <span class="scale-pay" style="--to: 33%"></span>
+              <span class="scale-feel" style="--from: 33%; --to: 89%"><em>The feel</em></span>
+            </div>
+            <span class="scale-tick is-first" style="--x: 11%"><i></i><b>₹499</b><span class="lbl-long">Everyday basics</span><span class="lbl-short">Basics</span></span>
+            <span class="scale-tick is-luma" style="--x: 33%"><i></i><b>Luma</b>₹1,499</span>
+            <span class="scale-tick is-last" style="--x: 89%"><i></i><b>₹4,000+</b>Luxury labels</span>
           </div>
+          <p class="where-note">Illustrative prices for a premium crew-neck tee.</p>
         </div>
       </div>
     </section>
@@ -118,8 +141,8 @@
 
   <div id="site-footer-slot"></div>
 
-  <script src="assets/js/data.js?v=13"></script>
-  <script src="assets/js/core.js?v=13"></script>
+  <script src="assets/js/data.js?v=15"></script>
+  <script src="assets/js/core.js?v=15"></script>
   <script>
     (function () {
       var D = window.LUMA_DATA;
