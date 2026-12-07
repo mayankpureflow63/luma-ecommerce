@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luma — Premium Sportswear, Within Reach</title>
+  <meta name="description" content="Luma is a sportswear brand founded in 2002. Premium look and feel at prices you can reach: tees, runners, hoodies, jackets and more.">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="home">
+  <div id="site-header-slot"></div>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media"><img id="hero-img" alt="" fetchpriority="high"></div>
+      <div class="container hero-inner">
+        <p class="eyebrow">New season · Autumn/Winter 2026</p>
+        <h1 id="hero-title">Built to move. <em>Made to last.</em></h1>
+        <p class="lead">Premium sportswear, within reach. Engineered fabrics, considered fits and clean design, without the luxury mark-up.</p>
+        <div class="hero-cta">
+          <a class="btn btn-accent" href="shop.html">Shop the collection</a>
+          <a class="btn btn-ghost-light" href="shop.html?sort=newest">New arrivals</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>Since 2002</strong><span>Two decades of movement</span></div>
+          <div><strong>12</strong><span>Categories, head to toe</span></div>
+          <div><strong>4.8 / 5</strong><span>From 18,000+ reviews</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="strip" aria-hidden="true">
+      <div class="strip-track">
+        <span>Free shipping over ₹2,999</span><span>30-day easy returns</span><span>Recycled performance fabrics</span><span>Designed in Bengaluru</span><span>Premium, within reach</span>
+        <span>Free shipping over ₹2,999</span><span>30-day easy returns</span><span>Recycled performance fabrics</span><span>Designed in Bengaluru</span><span>Premium, within reach</span>
+      </div>
+    </div>
+
+    <!-- Featured categories -->
+    <section class="section" aria-labelledby="cat-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Shop by category</p>
+            <h2 id="cat-title">Head to toe, done right</h2>
+          </div>
+          <a class="text-link" href="shop.html">View all products <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="cat-grid" id="cat-grid"></div>
+      </div>
+    </section>
+
+    <!-- Best sellers / New arrivals -->
+    <section class="section mt-0" style="padding-top:0" aria-labelledby="picks-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Our picks</p>
+            <h2 id="picks-title">Most wanted right now</h2>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Product picks">
+            <button class="tab" role="tab" id="tab-best" aria-selected="true" aria-controls="picks-panel" data-tab="best">Best sellers</button>
+            <button class="tab" role="tab" id="tab-new" aria-selected="false" aria-controls="picks-panel" data-tab="new" tabindex="-1">New arrivals</button>
+          </div>
+        </div>
+        <div id="picks-panel" role="tabpanel" aria-labelledby="tab-best" class="grid-products"></div>
+      </div>
+    </section>
+
+    <!-- Brand story -->
+    <section class="section" style="background:var(--g50)" aria-labelledby="story-title">
+      <div class="container split">
+        <div class="split-media">
+          <img id="story-a" alt="Athlete training in Luma activewear" loading="lazy">
+          <img id="story-b" alt="Runner in white Luma performance wear" loading="lazy">
+          <div class="stamp" aria-hidden="true"><div>Est.<b>2002</b></div></div>
+        </div>
+        <div class="split-copy">
+          <p class="eyebrow">Our story</p>
+          <h2 id="story-title">Luxury feel. Real-world prices.</h2>
+          <p>Luma started in 2002 with one idea: sportswear should feel premium without being out of reach. We work directly with trusted mills, skip the middlemen, and put the savings into better fabric, better fit and better finishing.</p>
+          <p>More than twenty years on, the idea hasn’t changed. Every Luma piece is tested on runs, in gyms and on commutes before it reaches you.</p>
+          <a class="text-link" href="about.html">Read our story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values -->
+    <section class="section-tight" aria-label="Why Luma">
+      <div class="container">
+        <div class="values">
+          <div class="value"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg><h3>Built to last</h3><p>Reinforced seams and fabrics tested for 50+ washes.</p></div>
+          <div class="value"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19 13 11"/></svg><h3>Better materials</h3><p>Over 60% of our range now uses recycled or organic fibres.</p></div>
+          <div class="value"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6h11v10h-11zM13.5 9.5h4l3 3.2V16h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><h3>Free shipping</h3><p>On every order over ₹2,999, delivered across India.</p></div>
+          <div class="value"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="m8 5-4 4 4 4"/></svg><h3>Easy returns</h3><p>Changed your mind? Return within 30 days, no questions asked.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section" style="padding-top:clamp(24px,3vw,48px)" aria-labelledby="nl-title">
+      <div class="container">
+        <div class="newsletter">
+          <div>
+            <h2 id="nl-title">Join the Luma Club</h2>
+            <p>Get 10% off your first order, early access to new drops and training tips from our athletes. No spam, ever.</p>
+          </div>
+          <form class="newsletter-form" novalidate>
+            <label class="visually-hidden" for="nl-email">Email address</label>
+            <div class="newsletter-row">
+              <input class="input" id="nl-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+              <button class="btn btn-accent" type="submit">Subscribe</button>
+            </div>
+            <p class="form-msg" role="status"></p>
+            <p class="fine">By subscribing you agree to receive marketing emails from Luma. Unsubscribe at any time.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>
