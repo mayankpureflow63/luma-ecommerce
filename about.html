@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=22">
+  <link rel="stylesheet" href="assets/css/styles.css?v=23">
 </head>
 <body data-page="about">
   <div id="site-header-slot"></div>
@@ -126,20 +126,36 @@
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="section" style="padding-top:0" aria-labelledby="cta-title">
-      <div class="container split reverse">
-        <div class="split-media" style="grid-template-columns:1fr">
-          <img id="about-cta-img" alt="Two athletes in matching Luma training kits" loading="lazy" style="aspect-ratio:16/11">
-        </div>
-        <div class="split-copy">
-          <p class="eyebrow">Ready when you are</p>
-          <h2 id="cta-title">Gear up for your next move</h2>
-          <p>Explore twelve categories of premium sportswear, from the Core Crew Tee to the Stride Runner.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px">
-            <a class="btn btn-dark" href="shop.html">Shop the collection</a>
-            <a class="btn btn-outline" href="shop.html?new=1">New arrivals</a>
+    <!-- CTA: black campaign panel -->
+    <section class="section cta-section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-panel">
+          <div class="cta-media">
+            <img id="about-cta-img" alt="Two athletes in matching black and lilac Luma training kits" loading="lazy">
           </div>
+          <div class="cta-copy">
+            <p class="eyebrow">Ready when you are</p>
+            <h2 id="cta-title">Gear up for your <em>next move.</em></h2>
+            <p class="cta-lead">Twelve categories of premium sportswear, from the Core Crew Tee to the Stride Runner. Built to move, priced to keep you moving.</p>
+            <div class="cta-actions">
+              <a class="btn btn-accent" href="shop.html">Shop the collection <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="btn btn-ghost-light" href="shop.html?new=1">New arrivals</a>
+            </div>
+            <div class="cta-quick">
+              <p class="cta-quick-label">Jump to</p>
+              <ul>
+                <li><a href="shop.html?cat=t-shirts">T-Shirts</a></li>
+                <li><a href="shop.html?cat=shoes">Shoes</a></li>
+                <li><a href="shop.html?cat=activewear">Activewear</a></li>
+                <li><a href="shop.html?cat=jackets">Jackets</a></li>
+              </ul>
+            </div>
+          </div>
+          <dl class="cta-stats">
+            <div><dt>Styles</dt><dd>53</dd></div>
+            <div><dt>Free shipping over</dt><dd>₹2,999</dd></div>
+            <div><dt>Easy returns</dt><dd>30 days</dd></div>
+          </dl>
         </div>
       </div>
     </section>
@@ -147,13 +163,13 @@
 
   <div id="site-footer-slot"></div>
 
-  <script src="assets/js/data.js?v=22"></script>
-  <script src="assets/js/core.js?v=22"></script>
+  <script src="assets/js/data.js?v=23"></script>
+  <script src="assets/js/core.js?v=23"></script>
   <script>
     (function () {
       var D = window.LUMA_DATA;
       D.setImg(document.getElementById('about-story-img'), D.about[0], 600, 750, '(min-width: 900px) 38vw, 100vw');
-      D.setImg(document.getElementById('about-cta-img'), D.about[1], 800, 550, '(min-width: 900px) 48vw, 100vw');
+      D.setImg(document.getElementById('about-cta-img'), D.about[1], 800, 550, '(min-width: 900px) 56vw, 100vw');
     })();
   </script>
 </body>
