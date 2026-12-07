@@ -104,11 +104,12 @@
 
   /* ---------- layout ---------- */
   const page = document.body.dataset.page || '';
+  // menu order: About, (Categories), Shop All, Sale, New In
   const navLinks = [
-    { href: 'shop.html', label: 'Shop All', key: 'shop' },
-    { href: 'shop.html?sort=newest', label: 'New In', key: 'new' },
-    { href: 'shop.html?sale=1', label: 'Sale', key: 'sale' },
     { href: 'about.html', label: 'About', key: 'about' },
+    { href: 'shop.html', label: 'Shop All', key: 'shop' },
+    { href: 'shop.html?sale=1', label: 'Sale', key: 'sale' },
+    { href: 'shop.html?sort=newest', label: 'New In', key: 'new' },
   ];
 
   function headerHTML() {
@@ -121,7 +122,7 @@
         <a class="logo" href="index.html" aria-label="Luma home"><img class="logo-dark" src="assets/img/logo-black.svg" alt="Luma" width="116" height="23"><img class="logo-light" src="assets/img/logo-white.svg" alt="Luma" width="116" height="23"></a>
         <nav class="main-nav" aria-label="Main">
           <ul>
-            <li><a href="shop.html" ${page === 'shop' ? 'aria-current="page"' : ''}>Shop All</a></li>
+            <li><a href="about.html" ${page === 'about' ? 'aria-current="page"' : ''}>About</a></li>
             <li class="has-mega">
               <button type="button" class="mega-trigger" aria-expanded="false" aria-controls="mega">Categories ${I.chevron}</button>
               <div class="mega" id="mega">
@@ -134,9 +135,9 @@
                 </div>
               </div>
             </li>
-            <li><a href="shop.html?sort=newest">New In</a></li>
+            <li><a href="shop.html" ${page === 'shop' ? 'aria-current="page"' : ''}>Shop All</a></li>
             <li><a href="shop.html?sale=1">Sale</a></li>
-            <li><a href="about.html" ${page === 'about' ? 'aria-current="page"' : ''}>About</a></li>
+            <li><a href="shop.html?sort=newest">New In</a></li>
           </ul>
         </nav>
         <div class="header-actions">
