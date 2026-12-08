@@ -939,3 +939,13 @@ fieldset.co-step { margin: 0; min-width: 0; }
 .card-swatches button:hover::before { transform: scale(1.12); }
 .card-swatches button[aria-pressed="true"] { box-shadow: 0 0 0 1.5px var(--black); }
 
+
+/* ---------- phones & tablets: iPhone zooms into any field under 16px when tapped, so touch screens get 16px ---------- */
+@media (pointer: coarse) {
+  .toolbar .select, .qty.sm input, .wish-grid .select, .drawer-search input { font-size: 16px; }
+}
+a, button, label, summary, [role="tab"] { -webkit-tap-highlight-color: transparent; }
+/* very small phones (320–359px, e.g. iPhone SE 1st gen, small Androids): hero headings must fit the width */
+@media (max-width: 359px) {
+  .hero h1 { font-size: 2.05rem; }
+}

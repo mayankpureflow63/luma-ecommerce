@@ -397,7 +397,6 @@
       const i = tmp.firstChild;
       el.sizes = i.sizes; el.srcset = i.srcset; el.src = i.src;
     },
-    hero: img('1758922769578-68c5ba000d87'),
     // editorial images generated in ChatGPT (on-brand, no third-party logos)
     story: ['assets/img/story-atelier.webp', 'assets/img/story-detail.webp'],
     about: ['assets/img/about-store.webp', 'assets/img/about-team.webp'],
