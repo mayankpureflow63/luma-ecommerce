@@ -817,8 +817,8 @@ fieldset.co-step { margin: 0; min-width: 0; }
   .hero .hero-media--home::after { background: linear-gradient(0deg, rgba(10,10,10,.9) 0%, rgba(10,10,10,.55) 30%, rgba(10,10,10,0) 55%); }
 }
 /* small laptops / landscape tablets: slide the photo right (only sky & skyline are trimmed) so runners clear the headline */
-@media (min-width: 900px) and (min-aspect-ratio: 5/4) and (max-width: 1199px) { .hero-media--home img { right: -20%; } }
-@media (min-width: 1200px) and (min-aspect-ratio: 5/4) and (max-width: 1439px) { .hero-media--home img { right: -12%; } }
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) and (max-width: 1199px) { .hero-media--home img { right: -7%; } }
+@media (min-width: 1200px) and (min-aspect-ratio: 5/4) and (max-width: 1439px) { .hero-media--home img { right: 0; } }
 
 /* ---------- newsletter: full-width band (edge to edge, no card) ---------- */
 .newsletter-band { position: relative; overflow: hidden; isolation: isolate; background: var(--black); color: var(--white);
