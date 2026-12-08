@@ -226,7 +226,7 @@ body.has-hero .hero-inner, body.has-hero .about-hero .container { padding-top: c
 .footer-h { font-family: var(--font-body); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--white); margin-bottom: 16px; font-stretch: 100%; }
 .site-footer ul a, .footer-contact li { display: inline-block; padding: 5px 0; font-size: .92rem; }
 .site-footer ul a:hover { color: var(--accent); }
-.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 22px 28px; border-top: 1px solid #262626; font-size: var(--fs-xs); color: #8d8d89; }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding-block: 22px 28px; border-top: 1px solid #262626; font-size: var(--fs-xs); color: #8d8d89; }
 
 /* ---------- product card ---------- */
 .grid-products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px) clamp(12px, 2vw, 24px); }
@@ -948,4 +948,14 @@ a, button, label, summary, [role="tab"] { -webkit-tap-highlight-color: transpare
 /* very small phones (320–359px, e.g. iPhone SE 1st gen, small Androids): hero headings must fit the width */
 @media (max-width: 359px) {
   .hero h1 { font-size: 2.05rem; }
+}
+
+/* ---------- footer: PureFlow Studios credit, bottom right ---------- */
+.footer-demo { display: block; margin-top: 4px; color: #6f6f6b; }
+.footer-credit { display: inline-flex; align-items: center; gap: 8px; color: #8d8d89; white-space: nowrap; }
+.footer-credit img { width: 22px; height: 22px; border-radius: 50%; opacity: .9; transition: opacity .2s ease, transform .2s ease; }
+.footer-credit strong { color: #e8e8e4; font-weight: 600; letter-spacing: .02em; }
+.footer-credit:hover img { opacity: 1; transform: rotate(-8deg); }
+@media (max-width: 599px) {
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
 }

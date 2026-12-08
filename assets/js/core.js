@@ -213,8 +213,8 @@
         </ul></div>
       </div>
       <div class="container footer-bottom">
-        <p>© ${year} Luma Sportswear. All rights reserved.</p>
-        <p>Demo store: payments run in test mode only.</p>
+        <p>© ${year} Luma Sportswear. All rights reserved. <span class="footer-demo">Demo store: payments run in test mode only.</span></p>
+        <p class="footer-credit">Designed by <img src="assets/img/pureflow-logo.webp" alt="" width="22" height="22" loading="lazy" decoding="async"> <strong>PureFlow Studios</strong></p>
       </div>
     </footer>`;
   }
