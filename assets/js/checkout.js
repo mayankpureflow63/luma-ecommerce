@@ -113,7 +113,7 @@
         <button type="button" class="sum-toggle" aria-expanded="${itemsOpen}" aria-controls="sum-items">${itemsOpen ? 'Hide' : 'Show'} ${n} item${n === 1 ? '' : 's'} ${I.chevron}</button></div>
       <ul class="sum-items" id="sum-items">
         ${t.lines.map((l) => `<li class="sum-item">
-          <span class="thumb"><img ${D.imgAttrs(l.p.images[0], 60, 75, '60px')} alt=""><b aria-label="Quantity ${l.qty}">${l.qty}</b></span>
+          <span class="thumb"><img ${D.imgAttrs(D.imagesFor(l.p, l.color)[0], 60, 75, '60px')} alt=""><b aria-label="Quantity ${l.qty}">${l.qty}</b></span>
           <span><span class="nm">${esc(l.p.name)}</span><span class="meta" style="display:block">Size ${esc(l.size)} · ${esc(l.color)}</span></span>
           <span>${money(l.total)}</span></li>`).join('')}
       </ul>
@@ -231,7 +231,7 @@
       address: { name: v('name'), line1: v('address1'), line2: v('address2'), city: v('city'), state: v('state'), pin: v('pin') },
       shipping: { method: method(), cost: t.shipping, eta: method() === 'express' ? '1–2 working days' : '3–5 working days' },
       payment: pm === 'card' ? `Test card ending ${v('cardnum').replace(/\s/g, '').slice(-4)}` : pm === 'upi' ? `UPI (${v('upi')})` : 'Cash on delivery',
-      items: t.lines.map((l) => ({ id: l.p.id, name: l.p.name, image: l.p.images[0], size: l.size, color: l.color, qty: l.qty, unit: l.unit, total: l.total })),
+      items: t.lines.map((l) => ({ id: l.p.id, name: l.p.name, image: D.imagesFor(l.p, l.color)[0], size: l.size, color: l.color, qty: l.qty, unit: l.unit, total: l.total })),
       subtotal: t.subtotal, savings: t.savings, total: t.total,
     };
     setTimeout(() => {

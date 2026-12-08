@@ -60,6 +60,7 @@
         Store.removeFromWishlist(p.id);
         toast(`${esc(p.name)} moved to cart`, { href: 'cart.html', label: 'View cart' });
       });
+      $('[data-color]', box).addEventListener('change', (e) => { const card = box.closest('.card'); if (card) window.Luma.setCardColor(card, e.target.value); });
       $('[data-size]', box).addEventListener('change', (e) => { e.target.removeAttribute('aria-invalid'); $('[data-err]', box).textContent = ''; });
       $('[data-remove]', box).addEventListener('click', () => { Store.removeFromWishlist(p.id); toast(`${esc(p.name)} removed from wishlist`); });
     });

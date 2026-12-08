@@ -306,6 +306,24 @@
   // All 53 products now have studio photos (generated in ChatGPT, backdrop normalised to #ECEBE8).
   const STUDIO = P.map((p) => p.id);
 
+  // Colour variants with their own studio photos: assets/img/products/<id>--<colour>-1.webp / -2.webp
+  const VARIANTS = [
+    'base-long-sleeve-tee--charcoal',
+    'classic-six-panel-cap--black',
+    'core-crew-tee--black',
+    'core-crew-tee--grey-marl',
+    'flow-sports-bra--white',
+    'lilac-performance-cap--black',
+    'move-training-set--sage',
+    'pace-dri-tech-tee--lilac',
+    'pace-dri-tech-tee--navy',
+    'studio-heavyweight-tee--black',
+    'studio-heavyweight-tee--sage',
+    'studio-long-sleeve-top--black',
+    'washed-dad-cap--navy',
+  ];
+  const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
   // SKU: LM-<CAT>-<NNN>
   const catCode = { 't-shirts': 'TS', shirts: 'SH', pants: 'PT', jeans: 'JN', shoes: 'FW', socks: 'SK', hoodies: 'HD', jackets: 'JK', shorts: 'SR', activewear: 'AW', bags: 'BG', caps: 'CP' };
   const counters = {};
@@ -315,11 +333,18 @@
     p.order = i; // used for "newest" sort (higher = newer)
     // studio photos (generated, identical backdrop) replace the stock photos where available
     if (STUDIO.includes(p.id)) p.images = [1, 2].map((n) => 'assets/img/products/' + p.id + '-' + n + '.webp');
+    // photos per colour (first colour = the main photos; others when a variant photo exists)
+    p.colorImages = {};
+    p.colors.forEach((c, i) => {
+      const key = p.id + '--' + slugify(c.name);
+      p.colorImages[c.name] = i > 0 && VARIANTS.includes(key) ? [1, 2].map((n) => 'assets/img/products/' + key + '-' + n + '.webp') : p.images;
+    });
   });
 
   window.LUMA_DATA = {
     categories: CATEGORIES,
     products: P,
+    imagesFor: (p, color) => (p.colorImages && p.colorImages[color]) || p.images,
     imageUrl: (src, w = 800, h) => {
       if (!src.startsWith('http')) return w <= 300 ? src.replace(/\.webp$/, '-sm.webp') : src; // local studio photo
       return src + '?auto=format&fit=crop&q=85&w=' + w + (h ? '&h=' + h : '');

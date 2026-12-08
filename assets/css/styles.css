@@ -879,3 +879,10 @@ fieldset.co-step { margin: 0; min-width: 0; }
   .standard-meta { margin-top: 8px; }
 }
 
+/* ---------- product cards: clickable colour dots ---------- */
+.card-swatches { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.card-swatches button { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; }
+.card-swatches button::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--sw); box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); transition: transform .15s; }
+.card-swatches button:hover::before { transform: scale(1.12); }
+.card-swatches button[aria-pressed="true"] { box-shadow: 0 0 0 1.5px var(--black); }
+

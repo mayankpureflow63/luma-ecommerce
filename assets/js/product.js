@@ -22,7 +22,10 @@
   const meta = document.querySelector('meta[name="description"]');
   if (meta) meta.content = p.desc;
 
-  const sel = { img: 0, color: p.colors[0].name, size: p.sizes.length === 1 ? p.sizes[0] : null, qty: 1 };
+  const wantColor = params().get('color');
+  const startColor = p.colors.some((c) => c.name === wantColor) ? wantColor : p.colors[0].name;
+  const sel = { img: 0, color: startColor, size: p.sizes.length === 1 ? p.sizes[0] : null, qty: 1 };
+  let imgs = D.imagesFor(p, sel.color);
   const tags = [];
   if (!p.stock) tags.push('<span class="tag tag-muted">Sold out</span>');
   else if (p.sale != null) tags.push('<span class="tag tag-accent">Sale</span>');
@@ -40,7 +43,7 @@
     <div class="pdp">
       <div class="gallery" aria-label="Product images">
         <div class="gallery-main">
-          <img id="main-img" ${D.imgAttrs(p.images[0], 800, 1000, MAIN_SIZES)} alt="${esc(p.name)}, image 1 of ${p.images.length}" width="1100" height="1375">
+          <img id="main-img" ${D.imgAttrs(imgs[0], 800, 1000, MAIN_SIZES)} alt="${esc(p.name)} in ${esc(sel.color)}, image 1 of ${imgs.length}" width="1100" height="1375">
           ${tags.length ? `<div class="card-tags">${tags.join('')}</div>` : ''}
           <div class="gallery-nav">
             <button type="button" class="prev" aria-label="Previous image">${I.arrow}</button>
@@ -48,7 +51,7 @@
           </div>
         </div>
         <div class="thumbs" role="group" aria-label="Choose image">
-          ${p.images.map((src, i) => `<button type="button" data-img="${i}" aria-label="Show image ${i + 1}" aria-current="${i === 0}"><img ${D.imgAttrs(src, 100, 125, '84px')} alt=""></button>`).join('')}
+          ${imgs.map((src, i) => `<button type="button" data-img="${i}" aria-label="Show image ${i + 1}" aria-current="${i === 0}"><img ${D.imgAttrs(src, 100, 125, '84px')} alt=""></button>`).join('')}
         </div>
       </div>
 
@@ -63,7 +66,7 @@
         <div class="opt">
           <div class="opt-head"><strong>Colour: <span class="sel" id="sel-color">${esc(sel.color)}</span></strong></div>
           <div class="swatch-opts" role="radiogroup" aria-label="Colour">
-            ${p.colors.map((c, i) => `<button type="button" role="radio" aria-checked="${i === 0}" aria-label="${esc(c.name)}" title="${esc(c.name)}" data-color="${esc(c.name)}" style="--sw:${c.hex}" tabindex="${i === 0 ? 0 : -1}"></button>`).join('')}
+            ${p.colors.map((c) => `<button type="button" role="radio" aria-checked="${c.name === sel.color}" aria-label="${esc(c.name)}" title="${esc(c.name)}" data-color="${esc(c.name)}" style="--sw:${c.hex}" tabindex="${c.name === sel.color ? 0 : -1}"></button>`).join('')}
           </div>
         </div>
 
@@ -124,12 +127,12 @@
   /* ---------- gallery ---------- */
   const mainImg = $('#main-img');
   const showImg = (i) => {
-    sel.img = (i + p.images.length) % p.images.length;
+    sel.img = (i + imgs.length) % imgs.length;
     mainImg.style.opacity = '.4';
     const pre = new Image();
-    pre.onload = pre.onerror = () => { D.setImg(mainImg, p.images[sel.img], 800, 1000, MAIN_SIZES); mainImg.style.opacity = '1'; };
-    D.setImg(pre, p.images[sel.img], 800, 1000, MAIN_SIZES);
-    mainImg.alt = `${p.name}, image ${sel.img + 1} of ${p.images.length}`;
+    pre.onload = pre.onerror = () => { D.setImg(mainImg, imgs[sel.img], 800, 1000, MAIN_SIZES); mainImg.style.opacity = '1'; };
+    D.setImg(pre, imgs[sel.img], 800, 1000, MAIN_SIZES);
+    mainImg.alt = `${p.name} in ${sel.color}, image ${sel.img + 1} of ${imgs.length}`;
     $$('.thumbs button').forEach((b) => b.setAttribute('aria-current', String(+b.dataset.img === sel.img)));
   };
   $$('.thumbs button').forEach((b) => b.addEventListener('click', () => showImg(+b.dataset.img)));
@@ -163,7 +166,16 @@
       });
     });
   };
-  radioGroup($('.swatch-opts'), 'color', (v) => { sel.color = v; $('#sel-color').textContent = v; });
+  radioGroup($('.swatch-opts'), 'color', (v) => {
+    sel.color = v; $('#sel-color').textContent = v;
+    // switch the gallery to this colour's photos
+    imgs = D.imagesFor(p, v);
+    $$('.thumbs button img').forEach((im, i) => { if (imgs[i]) D.setImg(im, imgs[i], 100, 125, '84px'); });
+    showImg(0);
+    const u = new URL(location.href);
+    if (v === p.colors[0].name) u.searchParams.delete('color'); else u.searchParams.set('color', v);
+    history.replaceState(null, '', u.pathname.split('/').pop() + u.search);
+  });
   radioGroup($('#size-grid'), 'size', (v) => {
     sel.size = v; $('#sel-size').textContent = v;
     $('#size-error').textContent = ''; $('#size-grid').classList.remove('has-error');

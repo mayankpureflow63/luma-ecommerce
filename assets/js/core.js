@@ -355,7 +355,7 @@
     const cat = catBySlug(p.cat);
     const wished = Store.inWishlist(p.id);
     return `
-    <article class="card${p.stock ? '' : ' is-oos'}">
+    <article class="card${p.stock ? '' : ' is-oos'}" data-product="${p.id}" data-color="${esc(p.colors[0].name)}">
       <div class="card-media">
         <a href="product.html?id=${p.id}" tabindex="-1" aria-hidden="true">
           <img class="img-a" ${D.imgAttrs(p.images[0], 480, 600, CARD_SIZES)} alt="" loading="lazy" width="480" height="600">
@@ -369,9 +369,9 @@
         <p class="card-cat">${esc(cat.name)}</p>
         <h3 class="card-title"><a href="product.html?id=${p.id}">${esc(p.name)}</a></h3>
         <p class="price">${priceHTML(p)}</p>
-        <ul class="card-swatches" aria-label="${p.colors.length} colour${p.colors.length > 1 ? 's' : ''}">
-          ${p.colors.map((c) => `<li style="--sw:${c.hex}" title="${esc(c.name)}"></li>`).join('')}
-        </ul>
+        <div class="card-swatches" role="group" aria-label="${p.colors.length} colour${p.colors.length > 1 ? 's' : ''}">
+          ${p.colors.map((c, i) => `<button type="button" data-swatch="${esc(c.name)}" style="--sw:${c.hex}" title="${esc(c.name)}" aria-label="Show ${esc(p.name)} in ${esc(c.name)}" aria-pressed="${i === 0}"></button>`).join('')}
+        </div>
       </div>
     </article>`;
   }
@@ -394,7 +394,7 @@
     if (!b) { if (!e.target.closest('.quick-add')) $$('.card.qa-open').forEach((c) => c.classList.remove('qa-open')); return; }
     e.preventDefault();
     const p = byId(b.dataset.qa);
-    const color = p.colors[0].name;
+    const color = (b.closest('.card') && b.closest('.card').dataset.color) || p.colors[0].name;
     const r = Store.addToCart(p.id, b.dataset.size, color, 1);
     if (!r.ok) { toast(r.msg); return; }
     b.classList.add('is-added');
@@ -403,6 +403,27 @@
     const card = b.closest('.card');
     if (card) setTimeout(() => card.classList.remove('qa-open'), 600);
     toast(`Added ${esc(p.name)} (${esc(b.dataset.size)}, ${esc(color)})`, { href: 'cart.html', label: 'View cart' });
+  });
+
+  // show a card in another colour: swap its photos, remember the colour, carry it to the product page
+  function setCardColor(card, color) {
+    const p = byId(card.dataset.product);
+    if (!p || !p.colors.some((c) => c.name === color)) return;
+    card.dataset.color = color;
+    const imgs = D.imagesFor(p, color);
+    const a = card.querySelector('.img-a');
+    const b = card.querySelector('.img-b');
+    if (a) D.setImg(a, imgs[0], 480, 600, CARD_SIZES);
+    if (b) D.setImg(b, imgs[1] || imgs[0], 480, 600, CARD_SIZES);
+    card.querySelectorAll('[data-swatch]').forEach((s) => s.setAttribute('aria-pressed', String(s.dataset.swatch === color)));
+    const href = 'product.html?id=' + p.id + (color === p.colors[0].name ? '' : '&color=' + encodeURIComponent(color));
+    card.querySelectorAll('a[href^="product.html"]').forEach((l) => l.setAttribute('href', href));
+  }
+  document.addEventListener('click', (e) => {
+    const s = e.target.closest('[data-swatch]');
+    if (!s) return;
+    e.preventDefault();
+    setCardColor(s.closest('.card'), s.dataset.swatch);
   });
 
   // delegated wishlist toggles on cards
@@ -435,7 +456,7 @@
     inp.value = '';
   });
 
-  window.Luma = { D, Store, I, $, $$, money, esc, byId, catBySlug, priceOf, params, cardHTML, priceHTML, toast, SHIPPING, setNavCurrent };
+  window.Luma = { D, Store, I, $, $$, money, esc, byId, catBySlug, priceOf, params, cardHTML, priceHTML, toast, SHIPPING, setNavCurrent, setCardColor };
 
   mountLayout();
 })();

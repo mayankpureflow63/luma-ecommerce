@@ -31,7 +31,7 @@
           <ul>
             ${t.lines.map((l) => `
             <li class="line" data-key="${esc(l.key)}">
-              <a class="line-img" href="product.html?id=${l.p.id}" tabindex="-1" aria-hidden="true"><img ${D.imgAttrs(l.p.images[0], 120, 150, '120px')} alt="" loading="lazy"></a>
+              <a class="line-img" href="product.html?id=${l.p.id}" tabindex="-1" aria-hidden="true"><img ${D.imgAttrs(D.imagesFor(l.p, l.color)[0], 120, 150, '120px')} alt="" loading="lazy"></a>
               <div class="line-main">
                 <div class="line-top">
                   <div>
