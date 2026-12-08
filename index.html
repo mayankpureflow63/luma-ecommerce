@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=40">
+  <link rel="stylesheet" href="assets/css/styles.css?v=41">
 </head>
 <body data-page="home">
   <div id="site-header-slot"></div>
@@ -111,8 +111,11 @@
         </header>
         <div class="std-bento">
           <figure class="std-photo">
-            <img src="assets/img/about-team.webp" srcset="assets/img/about-team-sm.webp 450w, assets/img/about-team.webp 1443w" sizes="(max-width: 1023px) 100vw, 40vw" alt="Two athletes in Luma training wear" width="1443" height="992" loading="lazy">
-            <figcaption><strong>Est. 2002</strong> Premium sportswear, within reach.</figcaption>
+            <picture>
+              <source media="(max-width: 1023px)" srcset="assets/img/about-team-sm.webp 450w, assets/img/about-team.webp 1443w" sizes="100vw">
+              <img src="assets/img/standard-team.webp" srcset="assets/img/standard-team-sm.webp 480w, assets/img/standard-team.webp 1053w" sizes="40vw" alt="Two athletes in Luma training wear" width="1053" height="1212" loading="lazy">
+            </picture>
+            <figcaption><strong>Est. 2002</strong><span>Premium sportswear, within reach.</span></figcaption>
           </figure>
           <ul class="std-tiles">
           <li class="std-tile">
@@ -239,8 +242,8 @@
 
   <div id="site-footer-slot"></div>
 
-  <script src="assets/js/data.js?v=40"></script>
-  <script src="assets/js/core.js?v=40"></script>
-  <script src="assets/js/home.js?v=40"></script>
+  <script src="assets/js/data.js?v=41"></script>
+  <script src="assets/js/core.js?v=41"></script>
+  <script src="assets/js/home.js?v=41"></script>
 </body>
 </html>

@@ -846,8 +846,9 @@ fieldset.co-step { margin: 0; min-width: 0; }
 .standard-intro p { color: var(--g500); font-size: .95rem; line-height: 1.6; margin-bottom: 10px; }
 .std-bento { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 2fr); gap: clamp(10px, 1vw, 16px); }
 .std-photo { position: relative; margin: 0; border-radius: var(--radius-lg); overflow: hidden; background: var(--g100); min-height: 100%; }
-.std-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
-.std-photo figcaption { position: absolute; left: 16px; bottom: 16px; right: 16px; display: flex; flex-direction: column; gap: 2px; width: fit-content; max-width: calc(100% - 32px); padding: 12px 16px; background: rgba(255, 255, 255, .94); border-radius: var(--radius); font-size: .84rem; color: var(--g500); }
+.std-photo picture { position: absolute; inset: 0; }
+.std-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.std-photo figcaption { position: absolute; top: 16px; right: 16px; display: flex; flex-direction: column; gap: 2px; width: fit-content; max-width: calc(100% - 32px); padding: 12px 16px; background: rgba(255, 255, 255, .94); border-radius: var(--radius); font-size: .84rem; color: var(--g500); }
 .std-photo figcaption strong { color: var(--black); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; }
 .std-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: inherit; }
 .std-tile { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: clamp(230px, 19vw, 290px); padding: clamp(20px, 2vw, 30px); background: var(--g50); border-radius: var(--radius-lg); transition: background .3s ease, transform .3s ease; }
@@ -865,17 +866,20 @@ fieldset.co-step { margin: 0; min-width: 0; }
   .std-tile:hover { background: var(--g100); transform: translateY(-3px); }
   .std-tile:hover .std-icon { background: var(--accent); }
 }
-/* tablet: photo on top as a wide banner, tiles 2 x 2 below */
+/* below wide desktop the caption is just the year, so it never touches a head */
+@media (max-width: 1399px) {
+  .std-photo figcaption { padding: 9px 12px; }
+  .std-photo figcaption span { display: none; }
+}
+/* tablet: the uncropped landscape photo on top, tiles 2 x 2 below */
 @media (max-width: 1023px) {
   .std-bento { grid-template-columns: 1fr; }
-  .std-photo { aspect-ratio: 16 / 8; min-height: 0; }
-  .std-photo img { object-position: 70% 35%; }
+  .std-photo { aspect-ratio: 1443 / 992; min-height: 0; }
 }
 /* phone: compact tiles, still 2 x 2 */
 @media (max-width: 599px) {
   .standard-intro { max-width: none; }
-  .std-photo { aspect-ratio: 4 / 3; }
-  .std-photo figcaption { left: 12px; bottom: 12px; padding: 10px 12px; font-size: .78rem; }
+  .std-photo figcaption { top: 10px; right: 10px; padding: 7px 10px; }
   .std-tile { min-height: 0; gap: 26px; padding: 16px; }
   .std-icon { width: 36px; height: 36px; }
   .std-icon svg { width: 18px; height: 18px; }
