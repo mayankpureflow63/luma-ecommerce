@@ -1,5 +1,5 @@
 (function () {
-  const { D, Store, $, $$, esc, money, byId, catBySlug, priceHTML, cardHTML, toast, I, params, SHIPPING } = window.Luma;
+  const { D, Store, $, $$, esc, money, byId, catBySlug, priceHTML, cardHTML, toast, I, params, SHIPPING, MAIN_SIZES } = window.Luma;
   const root = $('#pdp-root');
   const p = byId(params().get('id'));
 
@@ -17,7 +17,6 @@
   }
 
   const cat = catBySlug(p.cat);
-  const MAIN_SIZES = '(min-width: 900px) 52vw, 100vw';
   document.title = `${p.name} — Luma`;
   const meta = document.querySelector('meta[name="description"]');
   if (meta) meta.content = p.desc;
@@ -126,15 +125,28 @@
 
   /* ---------- gallery ---------- */
   const mainImg = $('#main-img');
+  let dimTimer;
   const showImg = (i) => {
     sel.img = (i + imgs.length) % imgs.length;
-    mainImg.style.opacity = '.4';
+    const src = imgs[sel.img];
+    // swap straight away when the photo is ready; only dim if it is taking a while
+    clearTimeout(dimTimer);
+    dimTimer = setTimeout(() => { mainImg.style.opacity = '.4'; }, 200);
     const pre = new Image();
-    pre.onload = pre.onerror = () => { D.setImg(mainImg, imgs[sel.img], 800, 1000, MAIN_SIZES); mainImg.style.opacity = '1'; };
-    D.setImg(pre, imgs[sel.img], 800, 1000, MAIN_SIZES);
+    pre.onload = pre.onerror = () => {
+      if (src !== imgs[sel.img]) return; // a newer click won
+      clearTimeout(dimTimer);
+      D.setImg(mainImg, src, 800, 1000, MAIN_SIZES); mainImg.style.opacity = '1';
+    };
+    D.setImg(pre, src, 800, 1000, MAIN_SIZES);
     mainImg.alt = `${p.name} in ${sel.color}, image ${sel.img + 1} of ${imgs.length}`;
     $$('.thumbs button').forEach((b) => b.setAttribute('aria-current', String(+b.dataset.img === sel.img)));
   };
+  // once the page has loaded, fetch the other photos and colours so switching is instant
+  const warmPhotos = () => [...imgs, ...p.colors.map((c) => D.imagesFor(p, c.name)[0])].forEach((src) => { const im = new Image(); im.fetchPriority = 'low'; D.setImg(im, src, 800, 1000, MAIN_SIZES); });
+  if (!(navigator.connection && navigator.connection.saveData)) {
+    if (document.readyState === 'complete') warmPhotos(); else window.addEventListener('load', warmPhotos, { once: true });
+  }
   $$('.thumbs button').forEach((b) => b.addEventListener('click', () => showImg(+b.dataset.img)));
   $('.gallery-nav .prev').addEventListener('click', () => showImg(sel.img - 1));
   $('.gallery-nav .next').addEventListener('click', () => showImg(sel.img + 1));

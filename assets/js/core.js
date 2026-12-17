@@ -4,6 +4,8 @@
   const KEYS = { cart: 'luma_cart_v1', wish: 'luma_wishlist_v1', order: 'luma_last_order_v1' };
   const SHIPPING = { freeOver: 2999, standard: 99, express: 249 };
   const CARD_SIZES = '(min-width: 1800px) 18vw, (min-width: 1200px) 22vw, (min-width: 768px) 31vw, 48vw';
+  const MAIN_SIZES = '(min-width: 900px) 52vw, 100vw'; // product page photo
+  const VERSION = new URL(document.currentScript.src).searchParams.get('v') || '0';
 
   /* ---------- helpers ---------- */
   const $ = (s, el = document) => el.querySelector(s);
@@ -358,8 +360,8 @@
     <article class="card${p.stock ? '' : ' is-oos'}" data-product="${p.id}" data-color="${esc(p.colors[0].name)}">
       <div class="card-media">
         <a href="product.html?id=${p.id}" tabindex="-1" aria-hidden="true">
-          <img class="img-a" ${D.imgAttrs(p.images[0], 480, 600, CARD_SIZES)} alt="" loading="lazy" width="480" height="600">
-          <img class="img-b" ${D.imgAttrs(p.images[1], 480, 600, CARD_SIZES)} alt="" loading="lazy" width="480" height="600">
+          <img class="img-a" ${D.imgAttrs(p.images[0], 480, 600, CARD_SIZES)} alt="" loading="${opts.eager ? 'eager' : 'lazy'}" width="480" height="600">
+          ${isTouch() ? '' : `<img class="img-b" ${D.imgAttrs(p.images[1], 480, 600, CARD_SIZES)} alt="" loading="lazy" fetchpriority="low" width="480" height="600">`}
         </a>
         ${badgesHTML(p)}
         <button class="wish-btn" type="button" data-wish="${p.id}" aria-pressed="${wished}" aria-label="${wished ? 'Remove from' : 'Add to'} wishlist: ${esc(p.name)}">${I.heart}</button>
@@ -456,7 +458,49 @@
     inp.value = '';
   });
 
-  window.Luma = { D, Store, I, $, $$, money, esc, byId, catBySlug, priceOf, params, cardHTML, priceHTML, toast, SHIPPING, setNavCurrent, setCardColor };
+  window.Luma = { D, Store, I, $, $$, money, esc, byId, catBySlug, priceOf, params, cardHTML, priceHTML, toast, SHIPPING, MAIN_SIZES, setNavCurrent, setCardColor };
 
   mountLayout();
+
+  /* ---------- instant clicks ---------- */
+  // a page shown from memory (prepared early, or the Back button) may hold an old cart / wishlist: refresh it
+  const refresh = () => {
+    Store.emit();
+    $$('[data-wish]').forEach((b) => b.setAttribute('aria-pressed', String(Store.inWishlist(b.dataset.wish))));
+  };
+  document.addEventListener('prerenderingchange', refresh);
+  window.addEventListener('pageshow', (e) => { if (e.persisted) refresh(); });
+
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+
+  // Chrome / Edge / Android: get the page ready while the finger or cursor is still on the link
+  if (!saveData && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+    const s = document.createElement('script');
+    s.type = 'speculationrules';
+    const live = ['cart', 'checkout', 'wishlist', 'thank-you'].map((n) => ({ href_matches: `*/${n}.html*` }));
+    s.textContent = JSON.stringify({
+      prerender: [{ where: { and: [{ href_matches: '/*' }, { not: { or: live } }] }, eagerness: 'moderate' }],
+      prefetch: [{ where: { or: live }, eagerness: 'moderate' }],
+    });
+    document.head.append(s);
+  }
+
+  // every browser: start the product photo as soon as a product link is touched or hovered
+  const warmed = new Set();
+  const warm = (e) => {
+    const a = e.target.closest && e.target.closest('a[href*="product.html?id="]');
+    if (!a || saveData || warmed.has(a.href)) return;
+    warmed.add(a.href);
+    const q = new URL(a.href).searchParams;
+    const p = byId(q.get('id'));
+    if (p) D.setImg(new Image(), D.imagesFor(p, q.get('color'))[0], 800, 1000, MAIN_SIZES);
+  };
+  document.addEventListener('touchstart', warm, { passive: true });
+  document.addEventListener('mouseover', warm, { passive: true });
+
+  // keep pages, CSS and JS on the device so a click never waits for a slow or stuck connection (see sw.js)
+  if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
+    const go = () => navigator.serviceWorker.register('sw.js?v=' + VERSION, { updateViaCache: 'none' }).catch(() => {});
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+  }
 })();

@@ -139,7 +139,7 @@
     const items = apply();
     const grid = $('#grid');
     const none = $('#no-results');
-    grid.innerHTML = items.map(cardHTML).join('');
+    grid.innerHTML = items.map((p, i) => cardHTML(p, { eager: i < 4 })).join('');
     grid.hidden = !items.length;
     none.hidden = !!items.length;
     $('#result-count').textContent = `${items.length} ${items.length === 1 ? 'product' : 'products'}`;
