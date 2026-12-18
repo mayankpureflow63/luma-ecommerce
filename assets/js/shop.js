@@ -182,6 +182,10 @@
       p.href = 'shop.html' + (slug ? '?' + keep + 'cat=' + slug : keep ? '?' + keep.slice(0, -1) : '');
       p.setAttribute('aria-current', String(single ? slug === single.slug : !state.cats.length && slug === ''));
     });
+    // keep the chosen category in view in the sideways-scrolling row
+    const row = $('#cat-pills');
+    const on = $('.pill[aria-current="true"]', row);
+    if (on) row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
 
     // search note
     const sn = $('#search-note');

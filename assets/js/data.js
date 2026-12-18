@@ -354,6 +354,8 @@
     'transit-zip-hoodie--charcoal',
     'washed-dad-cap--navy',
   ];
+  // photos replaced after launch get a new file name, so nobody keeps seeing the old one from their browser's memory
+  const PHOTO_V2 = ['weekender-duffel', 'commuter-messenger'];
   const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
   // SKU: LM-<CAT>-<NNN>
@@ -364,7 +366,7 @@
     p.sku = 'LM-' + catCode[p.cat] + '-' + String(100 + counters[p.cat] * 7).padStart(3, '0');
     p.order = i; // used for "newest" sort (higher = newer)
     // studio photos (generated, identical backdrop) replace the stock photos where available
-    if (STUDIO.includes(p.id)) p.images = [1, 2].map((n) => 'assets/img/products/' + p.id + '-' + n + '.webp');
+    if (STUDIO.includes(p.id)) p.images = [1, 2].map((n) => 'assets/img/products/' + p.id + (PHOTO_V2.includes(p.id) ? '-v2' : '') + '-' + n + '.webp');
     // photos per colour (first colour = the main photos; others when a variant photo exists)
     p.colorImages = {};
     p.colors.forEach((c, i) => {

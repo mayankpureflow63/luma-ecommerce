@@ -71,7 +71,7 @@
 
         <div class="opt">
           <div class="opt-head"><strong id="size-label">Size: <span class="sel" id="sel-size">${sel.size ? esc(sel.size) : 'Select a size'}</span></strong><span class="muted">Fit: ${esc(p.fit)}</span></div>
-          <div class="size-grid" role="radiogroup" aria-labelledby="size-label" id="size-grid">
+          <div class="size-grid" role="radiogroup" aria-labelledby="size-label" id="size-grid" style="--cols:${Math.min(6, p.sizes.length)}">
             ${p.sizes.map((s, i) => `<button type="button" role="radio" aria-checked="${sel.size === s}" data-size="${esc(s)}" tabindex="${(sel.size ? sel.size === s : i === 0) ? 0 : -1}">${esc(s)}</button>`).join('')}
           </div>
           <p class="field-error" id="size-error" role="alert"></p>

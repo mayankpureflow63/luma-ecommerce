@@ -26,8 +26,8 @@
   root.innerHTML = `
     <section class="ty-hero" aria-labelledby="ty-title">
       <div class="ty-check">${I.check}</div>
-      <h1 id="ty-title">Thank you, ${esc(a.name.split(' ')[0])}!</h1>
-      <p>Your order is confirmed. We’ve sent a confirmation to <strong>${esc(o.email)}</strong>. This was a demo order, so no payment was taken and nothing will ship.</p>
+      <h1 id="ty-title"${a.name.split(' ')[0].length > 9 ? ' class="is-long"' : ''}>Thank you, ${esc(a.name.split(' ')[0])}!</h1>
+      <p>Your order is confirmed. We’ve sent a confirmation to <strong>${esc(o.email).replace('@', '<wbr>@')}</strong>. This was a demo order, so no payment was taken and nothing will ship.</p>
       <p class="order-no"><span>Order number</span> <strong>${esc(o.number)}</strong></p>
       <div class="btns" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px">
         <a class="btn btn-dark" href="shop.html">Continue shopping</a>
@@ -42,7 +42,7 @@
           <div class="ty-info">
             <div><h3>Estimated arrival</h3><p><strong>${eta}</strong></p><p class="muted">${o.shipping.method === 'express' ? 'Express' : 'Standard'} delivery</p></div>
             <div><h3>Shipping to</h3><p>${esc(a.name)}<br>${esc(a.line1)}${a.line2 ? '<br>' + esc(a.line2) : ''}<br>${esc(a.city)}, ${esc(a.state)} ${esc(a.pin)}<br>India</p></div>
-            <div><h3>Contact</h3><p>${esc(o.email)}<br>${esc(o.phone)}</p></div>
+            <div><h3>Contact</h3><p>${esc(o.email).replace('@', '<wbr>@')}<br>${esc(o.phone)}</p></div>
             <div><h3>Payment</h3><p>${esc(o.payment)}</p><p class="muted">Placed ${fmt(date)}</p></div>
           </div>
           <ol class="timeline" aria-label="Order progress">
@@ -66,7 +66,7 @@
       </aside>
     </div>
 
-    ${picks.length ? `<section style="padding-bottom:var(--space-section)" aria-labelledby="more-title">
+    ${picks.length ? `<section class="ty-more" style="padding-bottom:var(--space-section)" aria-labelledby="more-title">
       <div class="section-head"><div><p class="eyebrow">Keep exploring</p><h2 id="more-title">New this season</h2></div><a class="text-link" href="shop.html?new=1">Shop new arrivals ${I.arrow}</a></div>
       <div class="grid-products">${picks.map(cardHTML).join('')}</div>
     </section>` : ''}`;
