@@ -1,8 +1,11 @@
 (function () {
   const { D, $, $$, cardHTML, esc } = window.Luma;
 
-  D.setImg($('#story-a'), D.story[0], 560, 700, '(min-width: 900px) 28vw, 56vw');
-  D.setImg($('#story-b'), D.story[1], 420, 560, '(min-width: 900px) 20vw, 42vw');
+  // both photos are shown at the same size
+  D.setImg($('#story-a'), D.story[0], 480, 640, '(min-width: 900px) 25vw, 46vw');
+  D.setImg($('#story-b'), D.story[1], 480, 640, '(min-width: 900px) 25vw, 46vw');
+  $('#story-styles').textContent = D.products.length;
+  $('#story-cats').textContent = D.categories.length;
 
   // featured categories: the first image of the first in-stock product in each category
   $('#cat-grid').innerHTML = D.categories.map((c) => {
